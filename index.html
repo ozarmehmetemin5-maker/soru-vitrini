@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Soru Vitrini — Geometri & Soru Arşivi</title>
+  <title>Soru Vitrini — Özel Ders Ekranları</title>
   <style>
     * {
       box-sizing: border-box;
@@ -53,9 +53,9 @@
     }
 
     .container {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 20px auto;
-      padding: 0 16px 48px;
+      padding: 0 16px 52px;
     }
 
     .box, .card {
@@ -69,33 +69,56 @@
 
     .box h2, .box h3 {
       margin-top: 0;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-size: 1.1rem;
     }
 
-    .lessons-bar {
+    .screen-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
       gap: 8px;
       margin-bottom: 14px;
     }
 
-    .lesson-chip {
+    .screen-chip {
       padding: 10px 12px;
       border: 1px solid #cbd5e1;
       background: #ffffff;
       color: #0f172a;
       border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
-      text-align: left;
+      text-align: center;
     }
 
-    .lesson-chip.active {
-      background: #2563eb;
+    .screen-chip.active {
+      background: #1d4ed8;
       color: #ffffff;
-      border-color: #2563eb;
+      border-color: #1d4ed8;
+    }
+
+    .special-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .special-banner strong {
+      color: #1e3a8a;
+      font-size: 0.98rem;
+    }
+
+    .special-banner span {
+      font-size: 0.86rem;
+      color: #334155;
     }
 
     .form-grid {
@@ -151,8 +174,8 @@
     }
 
     .preview-img {
-      max-width: 240px;
-      max-height: 180px;
+      max-width: 220px;
+      max-height: 165px;
       border-radius: 8px;
       display: block;
       object-fit: contain;
@@ -160,14 +183,35 @@
       border: 1px solid #e2e8f0;
     }
 
+    .gorsel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 12px 0 14px;
+    }
+
+    .gorsel-kart {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .gorsel-baslik {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
     .soru-gorsel {
       max-width: 100%;
-      max-height: 360px;
-      border-radius: 10px;
+      max-height: 340px;
+      border-radius: 8px;
       display: block;
-      margin: 10px 0 14px;
-      border: 1px solid #e2e8f0;
-      background: #f8fafc;
+      object-fit: contain;
+      background: #ffffff;
+      margin: 0 auto;
     }
 
     .btn-row {
@@ -261,7 +305,7 @@
       font-weight: 700;
     }
 
-    .badge-geo {
+    .badge-ozel {
       background: #ecfdf5;
       color: #047857;
       border-color: #a7f3d0;
@@ -272,7 +316,7 @@
       color: #475569;
     }
 
-    .geo-box {
+    .special-box {
       background: #f0fdf4;
       border: 1px solid #bbf7d0;
       color: #14532d;
@@ -359,51 +403,53 @@
 
   <div class="container">
     <div class="box no-print">
-      <h2>Ders ve Konu Filtresi</h2>
-      <div class="lessons-bar" id="dersFiltreleri"></div>
+      <h2>Özel Ders Ekranı Seç</h2>
+      <div class="screen-bar" id="ekranSecici"></div>
 
-      <div class="form-grid">
+      <div class="special-banner" id="ozelEkranBilgi">
         <div>
-          <label for="aramaMetni">Soru, Geometri Notu veya Adımlarda Ara</label>
-          <input id="aramaMetni" type="text" placeholder="Örn: üçgen, diklik, pisagor, kesit..." />
+          <strong id="ozelEkranBaslik">Tümü — Genel Çalışma Ekranı</strong><br />
+          <span id="ozelEkranAciklama">Tüm dersleri görüntüleyebilir veya özel bir ders ekranına geçebilirsin.</span>
         </div>
-        <div style="display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap;">
-          <button class="btn-secondary" id="yenileBtn" type="button">Listeyi Yenile</button>
-        </div>
+        <button class="btn-secondary" id="yenileBtn" type="button">Listeyi Yenile</button>
+      </div>
+
+      <div class="field" style="margin-bottom: 0;">
+        <label for="aramaMetni">Soru, Özel Alan Notu veya Çözüm Adımlarında Ara</label>
+        <input id="aramaMetni" type="text" placeholder="Örn: türev, üçgen, cümle ögesi, osmanlı, pisagor..." />
       </div>
     </div>
 
     <div class="box no-print">
-      <h2>Yeni Soru ve Adım Adım Çözüm Ekle</h2>
+      <h2 id="formBaslik">Yeni Soru ve Adım Adım Çözüm Ekle</h2>
 
       <div class="form-grid">
         <div>
-          <label for="ders">Ders</label>
+          <label for="ders">Ders / Alan</label>
           <select id="ders">
-            <option value="TYT Geometri">TYT Geometri</option>
-            <option value="AYT Geometri">AYT Geometri</option>
-            <option value="TYT Matematik">TYT Matematik</option>
-            <option value="AYT Matematik">AYT Matematik</option>
-            <option value="TYT Fizik">TYT Fizik</option>
-            <option value="AYT Fizik">AYT Fizik</option>
-            <option value="TYT Kimya">TYT Kimya</option>
-            <option value="TYT Biyoloji">TYT Biyoloji</option>
+            <option value="Matematik">Matematik</option>
+            <option value="Geometri">Geometri</option>
+            <option value="Fizik">Fizik</option>
+            <option value="Kimya">Kimya</option>
+            <option value="Biyoloji">Biyoloji</option>
+            <option value="SOS">SOS</option>
+            <option value="Dil Bilgisi">Dil Bilgisi</option>
           </select>
         </div>
         <div>
           <label for="konu">Konu</label>
-          <input id="konu" type="text" placeholder="Örn: Üçgende Açılar / Katı Cisimler" />
+          <input id="konu" type="text" placeholder="Örn: Fonksiyonlar / Üçgenler / Ögeler" />
         </div>
       </div>
 
       <div class="form-grid">
         <div>
-          <label for="geoSekil">Geometri / Şekil Bilgisi</label>
-          <input id="geoSekil" type="text" placeholder="Örn: ABC dik üçgen, [AB] ⊥ [AC], |BD| = |DC|" />
+          <label id="ozelAlan1Label" for="ozelAlan1">Özel Alan 1 (Şekil / Kural / Kavram)</label>
+          <input id="ozelAlan1" type="text" placeholder="Derse göre özel not veya kural..." />
         </div>
         <div>
-          <label for="geoVeriler">Verilenler / Kural ve Bağıntılar</label>
-          <input id="geoVeriler" type="text" placeholder="Örn: m(B) = 30°, Alan = taban × yükseklik / 2" />
+          <label id="ozelAlan2Label" for="ozelAlan2">Özel Alan 2 (Verilenler / Yöntem / İpucu)</label>
+          <input id="ozelAlan2" type="text" placeholder="Verilenler, formül veya dikkat edilecek yer..." />
         </div>
       </div>
 
@@ -412,12 +458,23 @@
         <textarea id="soruMetni" placeholder="Soru metnini buraya yaz..."></textarea>
       </div>
 
-      <div class="field">
-        <label for="soruGorselInput">Soru / Geometri Şekli Görseli (Opsiyonel)</label>
-        <input id="soruGorselInput" type="file" accept="image/*" />
-        <div class="preview-box" id="onizlemeKutusu">
-          <img id="onizlemeImg" class="preview-img" alt="Seçilen soru görseli önizleme" />
-          <button class="btn-secondary" id="gorselKaldirBtn" type="button">Görseli Kaldır</button>
+      <div class="form-grid">
+        <div>
+          <label for="soruGorselInput">Soru Görseli (Opsiyonel)</label>
+          <input id="soruGorselInput" type="file" accept="image/*" />
+          <div class="preview-box" id="soruOnizlemeKutusu">
+            <img id="soruOnizlemeImg" class="preview-img" alt="Soru görseli önizleme" />
+            <button class="btn-secondary" id="soruGorselKaldirBtn" type="button">Soru Görselini Kaldır</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="cozumGorselInput">Çözüm Görseli (Opsiyonel)</label>
+          <input id="cozumGorselInput" type="file" accept="image/*" />
+          <div class="preview-box" id="cozumOnizlemeKutusu">
+            <img id="cozumOnizlemeImg" class="preview-img" alt="Çözüm görseli önizleme" />
+            <button class="btn-secondary" id="cozumGorselKaldirBtn" type="button">Çözüm Görselini Kaldır</button>
+          </div>
         </div>
       </div>
 
@@ -425,7 +482,7 @@
         <label for="adimCozumMetni">Adım Adım Çözüm (Her satır ayrı bir çözüm adımı olur)</label>
         <textarea
           id="adimCozumMetni"
-          placeholder="1. Adım: Verilen açı ve kenarları şekil üzerine yerleştir.&#10;2. Adım: Dik üçgende hipotenüs / açı bağıntısını uygula.&#10;3. Adım: İstenen uzunluğu veya alanı bul."
+          placeholder="1. Adım: Verilenleri ve isteneni belirle.&#10;2. Adım: İlgili kural veya işlemi uygula.&#10;3. Adım: Sonucu kontrol et."
         ></textarea>
       </div>
 
@@ -468,31 +525,100 @@
     const db = getFirestore(app);
     const sorularRef = collection(db, "sorular");
 
-    const DERSLER = [
-      "Tümü",
-      "TYT Geometri",
-      "AYT Geometri",
-      "TYT Matematik",
-      "AYT Matematik",
-      "TYT Fizik",
-      "AYT Fizik",
-      "TYT Kimya",
-      "TYT Biyoloji"
+    const EKRANLAR = [
+      {
+        id: "Tümü",
+        label: "Tümü",
+        baslik: "Tümü — Genel Soru Vitrini",
+        aciklama: "Tüm derslere ait kayıtlı sorular ve çözümler görüntülenir.",
+        alan1: "Özel Alan 1 (Şekil / Kural / Kavram)",
+        alan2: "Özel Alan 2 (Verilenler / Yöntem / İpucu)"
+      },
+      {
+        id: "Matematik",
+        label: "Matematik",
+        baslik: "Matematik Özel Ekranı",
+        aciklama: "Denklem, fonksiyon, çarpanlara ayırma ve işlem adımlarına odaklanan özel ekran.",
+        alan1: "Kullanılan Formül / Kural",
+        alan2: "Çözüm Yöntemi / Kök veya Değer Notu"
+      },
+      {
+        id: "Geometri",
+        label: "Geometri",
+        baslik: "Geometri (GEO) Özel Ekranı",
+        aciklama: "Şekil özellikleri, açılar, uzunluklar ve yardımcı çizimlere odaklanan özel ekran.",
+        alan1: "Şekil / Geometrik Yapı",
+        alan2: "Verilenler / Açı-Kenar Bağıntıları"
+      },
+      {
+        id: "Fizik",
+        label: "Fizik",
+        baslik: "Fizik Özel Ekranı",
+        aciklama: "Kuvvet, hareket, enerji ve elektrik bağıntıları için özel çalışma ekranı.",
+        alan1: "Fizik Yasası / Formül",
+        alan2: "Birimler / Verilen Büyüklükler"
+      },
+      {
+        id: "Kimya",
+        label: "Kimya",
+        baslik: "Kimya Özel Ekranı",
+        aciklama: "Tepkimeler, mol/derişim hesapları ve bağ/periyodik sistem notları için özel ekran.",
+        alan1: "Tepkime / Kural / Kavram",
+        alan2: "Stokiyometri / Koşul Notu"
+      },
+      {
+        id: "Biyoloji",
+        label: "Biyoloji",
+        baslik: "Biyoloji Özel Ekranı",
+        aciklama: "Hücre, sistemler, genetik ve ekoloji kavramları için özel çalışma ekranı.",
+        alan1: "Biyolojik Süreç / Yapı",
+        alan2: "İstisna / Kavram Notu"
+      },
+      {
+        id: "SOS",
+        label: "SOS",
+        baslik: "SOS (Sosyal Bilimler) Özel Ekranı",
+        aciklama: "Tarih, Coğrafya, Felsefe ve Din kültürü soruları için özel ekran.",
+        alan1: "Dönem / Bölge / Akım veya Kavram",
+        alan2: "Anahtar Bilgi / Kronoloji Notu"
+      },
+      {
+        id: "Dil Bilgisi",
+        label: "Dil Bilgisi",
+        baslik: "Dil Bilgisi Özel Ekranı",
+        aciklama: "Sözcük türleri, cümlenin ögeleri, yazım ve noktalama kuralları için özel ekran.",
+        alan1: "Dil Bilgisi Kuralı / Öge / Tür",
+        alan2: "Cümle İncelemesi / Yazım-Noktalama Notu"
+      }
     ];
 
-    let seciliDers = "Tümü";
+    let aktifEkran = "Tümü";
     let tumSorular = [];
-    let secilenGorselDataUrl = "";
+    let soruGorselDataUrl = "";
+    let cozumGorselDataUrl = "";
 
     const durumEl = document.getElementById("durum");
     const mesajEl = document.getElementById("mesaj");
     const listeEl = document.getElementById("liste");
-    const filtreBarEl = document.getElementById("dersFiltreleri");
+    const ekranSeciciEl = document.getElementById("ekranSecici");
+    const ozelEkranBaslikEl = document.getElementById("ozelEkranBaslik");
+    const ozelEkranAciklamaEl = document.getElementById("ozelEkranAciklama");
+    const formBaslikEl = document.getElementById("formBaslik");
+    const ozelAlan1Label = document.getElementById("ozelAlan1Label");
+    const ozelAlan2Label = document.getElementById("ozelAlan2Label");
+    const dersSelect = document.getElementById("ders");
     const aramaInput = document.getElementById("aramaMetni");
-    const gorselInput = document.getElementById("soruGorselInput");
-    const onizlemeKutusu = document.getElementById("onizlemeKutusu");
-    const onizlemeImg = document.getElementById("onizlemeImg");
-    const gorselKaldirBtn = document.getElementById("gorselKaldirBtn");
+
+    const soruGorselInput = document.getElementById("soruGorselInput");
+    const soruOnizlemeKutusu = document.getElementById("soruOnizlemeKutusu");
+    const soruOnizlemeImg = document.getElementById("soruOnizlemeImg");
+    const soruGorselKaldirBtn = document.getElementById("soruGorselKaldirBtn");
+
+    const cozumGorselInput = document.getElementById("cozumGorselInput");
+    const cozumOnizlemeKutusu = document.getElementById("cozumOnizlemeKutusu");
+    const cozumOnizlemeImg = document.getElementById("cozumOnizlemeImg");
+    const cozumGorselKaldirBtn = document.getElementById("cozumGorselKaldirBtn");
+
     const kaydetBtn = document.getElementById("kaydetBtn");
     const temizleBtn = document.getElementById("temizleBtn");
     const yenileBtn = document.getElementById("yenileBtn");
@@ -504,6 +630,43 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function ekranBilgisiGetir(id) {
+      return EKRANLAR.find((e) => e.id === id) || EKRANLAR[0];
+    }
+
+    function ozelEkranGuncelle() {
+      const info = ekranBilgisiGetir(aktifEkran);
+      ozelEkranBaslikEl.textContent = info.baslik;
+      ozelEkranAciklamaEl.textContent = info.aciklama;
+      formBaslikEl.textContent =
+        aktifEkran === "Tümü"
+          ? "Yeni Soru ve Adım Adım Çözüm Ekle"
+          : `${info.label} Ekranında Yeni Soru Ekle`;
+      ozelAlan1Label.textContent = info.alan1;
+      ozelAlan2Label.textContent = info.alan2;
+
+      if (aktifEkran !== "Tümü") {
+        dersSelect.value = aktifEkran;
+      }
+    }
+
+    function ekranButonlariniCiz() {
+      ekranSeciciEl.innerHTML = "";
+      EKRANLAR.forEach((ekran) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "screen-chip" + (aktifEkran === ekran.id ? " active" : "");
+        btn.textContent = ekran.label;
+        btn.addEventListener("click", () => {
+          aktifEkran = ekran.id;
+          ekranButonlariniCiz();
+          ozelEkranGuncelle();
+          listeyiCiz();
+        });
+        ekranSeciciEl.appendChild(btn);
+      });
     }
 
     function pdfYazdir(kartElementi = null) {
@@ -528,7 +691,7 @@
 
     tumPdfBtn.addEventListener("click", () => pdfYazdir(null));
 
-    function gorseliSikistir(file, maxGenislik = 900, kalite = 0.78) {
+    function gorseliSikistir(file, maxGenislik = 850, kalite = 0.75) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -554,44 +717,54 @@
       });
     }
 
-    gorselInput.addEventListener("change", async (e) => {
+    soruGorselInput.addEventListener("change", async (e) => {
       const dosya = e.target.files?.[0];
       if (!dosya) return;
       try {
         mesajEl.style.color = "#2563eb";
-        mesajEl.textContent = "Görsel hazırlanıyor...";
-        secilenGorselDataUrl = await gorseliSikistir(dosya);
-        onizlemeImg.src = secilenGorselDataUrl;
-        onizlemeKutusu.style.display = "flex";
+        mesajEl.textContent = "Soru görseli hazırlanıyor...";
+        soruGorselDataUrl = await gorseliSikistir(dosya);
+        soruOnizlemeImg.src = soruGorselDataUrl;
+        soruOnizlemeKutusu.style.display = "flex";
         mesajEl.textContent = "";
       } catch (err) {
         mesajEl.style.color = "#dc2626";
-        mesajEl.textContent = "Görsel okunamadı: " + err.message;
+        mesajEl.textContent = "Soru görseli okunamadı: " + err.message;
       }
     });
 
-    gorselKaldirBtn.addEventListener("click", () => {
-      secilenGorselDataUrl = "";
-      gorselInput.value = "";
-      onizlemeImg.src = "";
-      onizlemeKutusu.style.display = "none";
+    cozumGorselInput.addEventListener("change", async (e) => {
+      const dosya = e.target.files?.[0];
+      if (!dosya) return;
+      try {
+        mesajEl.style.color = "#2563eb";
+        mesajEl.textContent = "Çözüm görseli hazırlanıyor...";
+        cozumGorselDataUrl = await gorseliSikistir(dosya);
+        cozumOnizlemeImg.src = cozumGorselDataUrl;
+        cozumOnizlemeKutusu.style.display = "flex";
+        mesajEl.textContent = "";
+      } catch (err) {
+        mesajEl.style.color = "#dc2626";
+        mesajEl.textContent = "Çözüm görseli okunamadı: " + err.message;
+      }
     });
 
-    function dersButonlariniCiz() {
-      filtreBarEl.innerHTML = "";
-      DERSLER.forEach((dersAdi) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "lesson-chip" + (seciliDers === dersAdi ? " active" : "");
-        btn.textContent = dersAdi;
-        btn.addEventListener("click", () => {
-          seciliDers = dersAdi;
-          dersButonlariniCiz();
-          listeyiCiz();
-        });
-        filtreBarEl.appendChild(btn);
-      });
+    function soruGorselTemizle() {
+      soruGorselDataUrl = "";
+      soruGorselInput.value = "";
+      soruOnizlemeImg.src = "";
+      soruOnizlemeKutusu.style.display = "none";
     }
+
+    function cozumGorselTemizle() {
+      cozumGorselDataUrl = "";
+      cozumGorselInput.value = "";
+      cozumOnizlemeImg.src = "";
+      cozumOnizlemeKutusu.style.display = "none";
+    }
+
+    soruGorselKaldirBtn.addEventListener("click", soruGorselTemizle);
+    cozumGorselKaldirBtn.addEventListener("click", cozumGorselTemizle);
 
     function adimlariHtmlYap(adimMetni = "") {
       const satirlar = String(adimMetni)
@@ -611,17 +784,39 @@
       `;
     }
 
+    function gorselleriHtmlYap(soruImg, cozumImg) {
+      const kartlar = [];
+      if (soruImg) {
+        kartlar.push(`
+          <div class="gorsel-kart">
+            <div class="gorsel-baslik">Soru Görseli</div>
+            <img class="soru-gorsel" src="${soruImg}" alt="Soru görseli" />
+          </div>
+        `);
+      }
+      if (cozumImg) {
+        kartlar.push(`
+          <div class="gorsel-kart">
+            <div class="gorsel-baslik">Çözüm Görseli</div>
+            <img class="soru-gorsel" src="${cozumImg}" alt="Çözüm görseli" />
+          </div>
+        `);
+      }
+      if (kartlar.length === 0) return "";
+      return `<div class="gorsel-grid">${kartlar.join("")}</div>`;
+    }
+
     function listeyiCiz() {
       const aranan = aramaInput.value.trim().toLowerCase();
 
       const filtrelenmis = tumSorular.filter((item) => {
-        const dersUygun = seciliDers === "Tümü" || item.ders === seciliDers;
+        const dersUygun = aktifEkran === "Tümü" || item.ders === aktifEkran;
         const metinUygun =
           !aranan ||
           (item.soru || "").toLowerCase().includes(aranan) ||
           (item.konu || "").toLowerCase().includes(aranan) ||
-          (item.geoSekil || "").toLowerCase().includes(aranan) ||
-          (item.geoVeriler || "").toLowerCase().includes(aranan) ||
+          (item.ozelAlan1 || item.geoSekil || "").toLowerCase().includes(aranan) ||
+          (item.ozelAlan2 || item.geoVeriler || "").toLowerCase().includes(aranan) ||
           (item.adimCozum || "").toLowerCase().includes(aranan);
         return dersUygun && metinUygun;
       });
@@ -631,17 +826,24 @@
       if (filtrelenmis.length === 0) {
         listeEl.innerHTML = `
           <div class="card empty-state">
-            Bu filtreye uygun kayıtlı soru bulunamadı.
+            Bu ekranda veya aramada kayıtlı soru bulunamadı.
           </div>
         `;
         return;
       }
 
       filtrelenmis.forEach((item) => {
-        const geoSatirlari = [
-          item.geoSekil ? `Şekil / Geometrik Yapı: ${item.geoSekil}` : "",
-          item.geoVeriler ? `Verilenler / Bağıntılar: ${item.geoVeriler}` : ""
+        const ekranMeta = ekranBilgisiGetir(item.ders);
+        const alan1Deger = item.ozelAlan1 || item.geoSekil || "";
+        const alan2Deger = item.ozelAlan2 || item.geoVeriler || "";
+
+        const ozelSatirlar = [
+          alan1Deger ? `${ekranMeta.alan1}: ${alan1Deger}` : "",
+          alan2Deger ? `${ekranMeta.alan2}: ${alan2Deger}` : ""
         ].filter(Boolean);
+
+        const soruGorsel = item.gorsel || item.soruGorsel || "";
+        const cozumGorsel = item.cozumGorsel || "";
 
         const kart = document.createElement("div");
         kart.className = "card";
@@ -649,7 +851,7 @@
           <div class="card-top">
             <div class="badges">
               <span class="badge">${escapeHtml(item.ders || "Genel")}</span>
-              ${(item.ders || "").includes("Geometri") ? `<span class="badge badge-geo">GEO</span>` : ""}
+              <span class="badge badge-ozel">${escapeHtml((item.ders || "EKRAN").toUpperCase())}</span>
               <span class="meta">Konu: <strong>${escapeHtml(item.konu || "Belirtilmemiş")}</strong></span>
             </div>
             <div class="card-actions">
@@ -659,18 +861,14 @@
           </div>
 
           ${
-            geoSatirlari.length > 0
-              ? `<div class="geo-box">${escapeHtml(geoSatirlari.join("\n"))}</div>`
+            ozelSatirlar.length > 0
+              ? `<div class="special-box">${escapeHtml(ozelSatirlar.join("\n"))}</div>`
               : ""
           }
 
           ${item.soru ? `<div class="question-text">${escapeHtml(item.soru)}</div>` : ""}
 
-          ${
-            item.gorsel
-              ? `<img class="soru-gorsel" src="${item.gorsel}" alt="Soru görseli" />`
-              : ""
-          }
+          ${gorselleriHtmlYap(soruGorsel, cozumGorsel)}
 
           ${adimlariHtmlYap(item.adimCozum || item.cozum || "")}
         `;
@@ -708,22 +906,23 @@
     }
 
     kaydetBtn.addEventListener("click", async () => {
-      const ders = document.getElementById("ders").value;
+      const ders = dersSelect.value;
       const konu = document.getElementById("konu").value.trim();
-      const geoSekil = document.getElementById("geoSekil").value.trim();
-      const geoVeriler = document.getElementById("geoVeriler").value.trim();
+      const ozelAlan1 = document.getElementById("ozelAlan1").value.trim();
+      const ozelAlan2 = document.getElementById("ozelAlan2").value.trim();
       const soru = document.getElementById("soruMetni").value.trim();
       const adimCozum = document.getElementById("adimCozumMetni").value.trim();
 
-      if (!soru && !secilenGorselDataUrl) {
+      if (!soru && !soruGorselDataUrl && !cozumGorselDataUrl) {
         mesajEl.style.color = "#dc2626";
-        mesajEl.textContent = "Soru metni yaz veya bir soru görseli seç.";
+        mesajEl.textContent = "Soru metni yaz veya soru/çözüm görseli ekle.";
         return;
       }
 
-      if (secilenGorselDataUrl && secilenGorselDataUrl.length > 900000) {
+      const toplamBoyut = soruGorselDataUrl.length + cozumGorselDataUrl.length;
+      if (toplamBoyut > 900000) {
         mesajEl.style.color = "#dc2626";
-        mesajEl.textContent = "Görsel boyutu Firestore limitini aşıyor; daha küçük bir görsel seç.";
+        mesajEl.textContent = "Görsellerin toplam boyutu Firestore limitini aşıyor; daha küçük görsel seç.";
         return;
       }
 
@@ -735,27 +934,26 @@
         await addDoc(sorularRef, {
           ders,
           konu,
-          geoSekil,
-          geoVeriler,
+          ozelAlan1,
+          ozelAlan2,
           soru,
-          gorsel: secilenGorselDataUrl,
+          gorsel: soruGorselDataUrl,
+          cozumGorsel: cozumGorselDataUrl,
           adimCozum,
           olusturulmaSirasi: Date.now(),
           olusturulmaTarihi: serverTimestamp()
         });
 
         document.getElementById("konu").value = "";
-        document.getElementById("geoSekil").value = "";
-        document.getElementById("geoVeriler").value = "";
+        document.getElementById("ozelAlan1").value = "";
+        document.getElementById("ozelAlan2").value = "";
         document.getElementById("soruMetni").value = "";
         document.getElementById("adimCozumMetni").value = "";
-        secilenGorselDataUrl = "";
-        gorselInput.value = "";
-        onizlemeImg.src = "";
-        onizlemeKutusu.style.display = "none";
+        soruGorselTemizle();
+        cozumGorselTemizle();
 
         mesajEl.style.color = "#15803d";
-        mesajEl.textContent = "Soru, görsel ve adım adım çözüm Firestore'a kaydedildi.";
+        mesajEl.textContent = "Soru, görseller ve adım adım çözüm Firestore'a kaydedildi.";
         await sorulariGetir();
       } catch (err) {
         mesajEl.style.color = "#dc2626";
@@ -767,21 +965,20 @@
 
     temizleBtn.addEventListener("click", () => {
       document.getElementById("konu").value = "";
-      document.getElementById("geoSekil").value = "";
-      document.getElementById("geoVeriler").value = "";
+      document.getElementById("ozelAlan1").value = "";
+      document.getElementById("ozelAlan2").value = "";
       document.getElementById("soruMetni").value = "";
       document.getElementById("adimCozumMetni").value = "";
-      secilenGorselDataUrl = "";
-      gorselInput.value = "";
-      onizlemeImg.src = "";
-      onizlemeKutusu.style.display = "none";
+      soruGorselTemizle();
+      cozumGorselTemizle();
       mesajEl.textContent = "";
     });
 
     yenileBtn.addEventListener("click", sorulariGetir);
     aramaInput.addEventListener("input", listeyiCiz);
 
-    dersButonlariniCiz();
+    ekranButonlariniCiz();
+    ozelEkranGuncelle();
     sorulariGetir();
   </script>
 </body>
