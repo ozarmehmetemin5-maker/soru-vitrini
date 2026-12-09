@@ -3,449 +3,145 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OZAR — Soru Vitrini</title>
+  <title>OZAR - Soru &amp; Çözüm Vitrini</title>
   <style>
-    * {
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; }
 
-    :root {
-      --accent: #38bdf8;
-      --accent-dark: #0284c7;
-    }
-
-    body {
-      margin: 0;
-      background:
-        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.16), transparent 36%),
-        radial-gradient(circle at 85% 18%, rgba(168, 85, 247, 0.16), transparent 38%),
-        #0b1120;
-      color: #0f172a;
-      line-height: 1.5;
-      min-height: 100vh;
-    }
-
-    .ozar-splash {
+    #splash {
       position: fixed;
       inset: 0;
-      z-index: 999;
-      background: linear-gradient(135deg, #050816 0%, #0f172a 55%, #1e1b4b 100%);
+      background: #020617;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #ffffff;
-      text-align: center;
-      padding: 24px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      z-index: 999;
+      transition: opacity 0.4s ease;
     }
-
-    .ozar-splash.gizli {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .ozar-box {
-      padding: 28px 42px;
-      clip-path: polygon(12% 0%, 100% 0%, 88% 100%, 0% 100%);
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.22));
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .ozar-logo {
-      font-size: 3.2rem;
-      font-weight: 900;
-      letter-spacing: 0.25em;
-      padding-left: 0.25em;
-      background: linear-gradient(90deg, #ffffff, #7dd3fc, #e879f9);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .ozar-sub {
-      font-size: 0.78rem;
-      letter-spacing: 0.24em;
-      color: #cbd5e1;
-      margin-top: 6px;
-    }
+    #splash h1 { font-size: 56px; letter-spacing: 10px; margin: 0; color: #38bdf8; }
+    #splash p { color: #94a3b8; margin-top: 8px; }
+    #splash.hide { opacity: 0; pointer-events: none; }
 
     header {
-      background: rgba(15, 23, 42, 0.94);
-      color: #ffffff;
+      background: #1e293b;
       padding: 14px 20px;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      border-bottom: 1px solid #334155;
     }
+    .brand { font-size: 22px; font-weight: bold; letter-spacing: 4px; color: #38bdf8; }
+    .counter { background: #0f172a; padding: 6px 12px; border-radius: 8px; font-size: 14px; }
 
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .container { max-width: 980px; margin: 20px auto; padding: 0 16px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
     }
+    .tab-btn.active { background: #0284c7; color: #fff; border-color: #0284c7; }
 
-    .brand-tag {
-      background: linear-gradient(135deg, #38bdf8, #a855f7);
-      color: #050816;
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      padding: 5px 12px;
-      clip-path: polygon(14% 0%, 100% 0%, 86% 100%, 0% 100%);
-      font-size: 0.92rem;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 1.1rem;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .status {
-      font-size: 0.82rem;
-      color: #e2e8f0;
-      background: rgba(255, 255, 255, 0.1);
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-
-    .container {
-      max-width: 1020px;
-      margin: 20px auto;
-      padding: 0 16px 48px;
-    }
-
-    .panel, .card {
-      background: #ffffff;
-      border-radius: 20px 6px 20px 6px;
-      padding: 18px;
-      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.25);
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
       margin-bottom: 18px;
-      border-left: 5px solid var(--accent-dark);
     }
-
-    .panel h2 {
-      margin: 0 0 12px;
-      font-size: 1.05rem;
-    }
-
-    .level-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .level-chip {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #0f172a;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-
-    .level-chip.active {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
-    }
-
-    .ders-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
-      gap: 8px;
-    }
-
-    .ders-chip {
-      padding: 10px 10px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #0f172a;
-      clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
-      font-size: 0.85rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .ders-chip.active {
-      background: var(--accent-dark);
-      color: #ffffff;
-      border-color: var(--accent-dark);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-bottom: 5px;
-      color: #1e293b;
-    }
-
-    input, select, textarea {
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 5px; }
+    select, input, textarea {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 0.94rem;
-      background: #ffffff;
-      color: #0f172a;
-    }
-
-    textarea {
-      min-height: 85px;
-      resize: vertical;
-    }
-
-    .preview-box {
-      margin-top: 8px;
-      display: none;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: #f8fafc;
-      padding: 8px;
-      border-radius: 10px;
-      border: 1px dashed #94a3b8;
-    }
-
-    .preview-img {
-      max-width: 190px;
-      max-height: 140px;
+      padding: 9px 10px;
       border-radius: 8px;
-      display: block;
-      object-fit: contain;
-      background: #ffffff;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      margin-bottom: 10px;
     }
-
-    .gorsel-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-      margin: 12px 0;
-    }
-
-    .gorsel-kart {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 10px;
-    }
-
-    .gorsel-baslik {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: #334155;
-      margin-bottom: 6px;
-    }
-
-    .soru-gorsel {
-      max-width: 100%;
-      max-height: 320px;
-      border-radius: 8px;
-      display: block;
-      object-fit: contain;
-      background: #ffffff;
-      margin: 0 auto;
-    }
+    textarea { min-height: 85px; resize: vertical; }
 
     button {
-      background: var(--accent-dark);
-      color: #ffffff;
+      background: #0284c7;
+      color: #fff;
       border: none;
       padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #0f172a;
-    }
-
-    .btn-pdf {
-      background: #0f766e;
-      padding: 7px 12px;
-      font-size: 0.84rem;
-    }
-
-    .btn-del {
-      background: #dc2626;
-      padding: 7px 12px;
-      font-size: 0.84rem;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      display: inline-block;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      margin-right: 4px;
-    }
-
-    .badge-ayt {
-      background: #ede9fe;
-      color: #5b21b6;
-      border-color: #ddd6fe;
-    }
-
-    .soru-metin {
-      white-space: pre-wrap;
-      font-size: 0.96rem;
-      margin-bottom: 10px;
-    }
-
-    .cozum-kutu {
-      background: #f8fafc;
-      border-left: 4px solid var(--accent-dark);
-      padding: 10px 14px;
       border-radius: 8px;
-      margin-top: 10px;
+      cursor: pointer;
+      font-weight: bold;
     }
+    button:hover { background: #0369a1; }
+    button.secondary { background: #334155; }
+    button.danger { background: #dc2626; }
 
-    .cozum-kutu ol {
-      margin: 6px 0 0;
-      padding-left: 20px;
+    .status { font-size: 13px; color: #38bdf8; margin-top: 8px; min-height: 18px; }
+    .question-item {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
-
-    .cozum-kutu li {
-      margin-bottom: 5px;
-      white-space: pre-wrap;
-    }
-
-    .msg {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      word-break: break-word;
-    }
+    .meta { font-size: 13px; color: #94a3b8; margin-bottom: 8px; }
+    .q-img { max-width: 100%; max-height: 320px; border-radius: 8px; display: block; margin: 10px 0; }
+    .steps { background: #0f172a; padding: 12px; border-radius: 8px; white-space: pre-line; margin: 10px 0; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 
     @media print {
-      header, .ozar-splash, .no-print, .card-actions {
-        display: none !important;
-      }
-
-      body {
-        background: #ffffff;
-      }
-
-      .container {
-        max-width: 100%;
-        margin: 0;
-        padding: 0;
-      }
-
-      .card {
-        box-shadow: none;
-        border: 1px solid #cbd5e1;
-        break-inside: avoid;
-      }
-
-      body.tek-kart-yazdir .card:not(.yazdir-secili) {
-        display: none !important;
-      }
+      body { background: #fff; color: #000; }
+      header, .tabs, .form-card, .actions, #splash { display: none !important; }
+      .question-item { background: #fff; color: #000; border: 1px solid #ccc; break-inside: avoid; }
+      .steps { background: #f4f4f4; color: #000; }
     }
   </style>
 </head>
 <body>
-  <div class="ozar-splash" id="ozarSplash">
-    <div class="ozar-box">
-      <div class="ozar-logo">OZAR</div>
-      <div class="ozar-sub">TYT • AYT • SORU VİTRİNİ</div>
-    </div>
+  <div id="splash">
+    <h1>OZAR</h1>
+    <p>TYT &amp; AYT Soru Arşivi</p>
   </div>
 
   <header>
-    <div class="brand-wrap">
-      <div class="brand-tag">OZAR</div>
-      <h1>Soru Vitrini</h1>
-    </div>
-    <div class="header-right">
-      <button class="btn-pdf" id="tumPdfBtn" type="button">PDF Al</button>
-      <div class="status" id="durum">Bağlanıyor...</div>
-    </div>
+    <div class="brand">OZAR</div>
+    <div class="counter" id="countBox">Toplam: 0</div>
   </header>
 
   <div class="container">
-    <div class="panel no-print">
-      <h2>TYT / AYT ve Ders Ekranı</h2>
-
-      <div class="level-bar" id="seviyeFiltresi">
-        <button type="button" class="level-chip active" data-seviye="Tümü">Tümü</button>
-        <button type="button" class="level-chip" data-seviye="TYT">TYT</button>
-        <button type="button" class="level-chip" data-seviye="AYT">AYT</button>
-      </div>
-
-      <div class="ders-bar" id="dersSecici"></div>
+    <div class="tabs" id="levelTabs">
+      <button class="tab-btn active" data-level="Tümü">Tümü</button>
+      <button class="tab-btn" data-level="TYT">TYT</button>
+      <button class="tab-btn" data-level="AYT">AYT</button>
     </div>
 
-    <div class="panel no-print">
-      <h2 id="formBaslik">Soru Ekle</h2>
+    <div class="tabs" id="lessonTabs">
+      <button class="tab-btn active" data-lesson="Tümü">Tüm Dersler</button>
+      <button class="tab-btn" data-lesson="Matematik">Matematik</button>
+      <button class="tab-btn" data-lesson="Geometri">Geometri</button>
+      <button class="tab-btn" data-lesson="Fizik">Fizik</button>
+      <button class="tab-btn" data-lesson="Kimya">Kimya</button>
+      <button class="tab-btn" data-lesson="Biyoloji">Biyoloji</button>
+      <button class="tab-btn" data-lesson="SOS">SOS</button>
+      <button class="tab-btn" data-lesson="Dil Bilgisi">Dil Bilgisi</button>
+    </div>
 
+    <div class="card form-card">
+      <h3>Yeni Soru Ekle</h3>
       <div class="grid-2">
         <div>
-          <label for="seviye">Seviye</label>
-          <select id="seviye">
+          <label for="levelSelect">Seviye</label>
+          <select id="levelSelect">
             <option value="TYT">TYT</option>
             <option value="AYT">AYT</option>
           </select>
         </div>
-
         <div>
-          <label for="ders">Ders</label>
-          <select id="ders">
+          <label for="lessonSelect">Ders</label>
+          <select id="lessonSelect">
             <option value="Matematik">Matematik</option>
             <option value="Geometri">Geometri</option>
             <option value="Fizik">Fizik</option>
@@ -455,48 +151,33 @@
             <option value="Dil Bilgisi">Dil Bilgisi</option>
           </select>
         </div>
-
-        <div>
-          <label for="konu">Konu</label>
-          <input id="konu" type="text" placeholder="Konu yaz..." />
-        </div>
       </div>
 
-      <div class="field">
-        <label for="soruMetni">Soru</label>
-        <textarea id="soruMetni" placeholder="Soruyu yaz..."></textarea>
-      </div>
+      <label for="titleInput">Soru Başlığı / Konu</label>
+      <input id="titleInput" type="text" placeholder="Örn: Türev - Maksimum Minimum Problemi" />
 
       <div class="grid-2">
         <div>
-          <label for="soruGorselInput">Soru Görseli</label>
-          <input id="soruGorselInput" type="file" accept="image/*" />
-          <div class="preview-box" id="soruOnizlemeKutusu">
-            <img id="soruOnizlemeImg" class="preview-img" alt="Soru görseli" />
-            <button class="btn-secondary" id="soruGorselKaldirBtn" type="button">Kaldır</button>
-          </div>
+          <label for="qImageInput">Soru Görseli (Otomatik Sıkıştırılır)</label>
+          <input id="qImageInput" type="file" accept="image/*" />
         </div>
-
         <div>
-          <label for="cozumGorselInput">Çözüm Görseli</label>
-          <input id="cozumGorselInput" type="file" accept="image/*" />
-          <div class="preview-box" id="cozumOnizlemeKutusu">
-            <img id="cozumOnizlemeImg" class="preview-img" alt="Çözüm görseli" />
-            <button class="btn-secondary" id="cozumGorselKaldirBtn" type="button">Kaldır</button>
-          </div>
+          <label for="sImageInput">Çözüm Görseli (Otomatik Sıkıştırılır)</label>
+          <input id="sImageInput" type="file" accept="image/*" />
         </div>
       </div>
 
-      <div class="field">
-        <label for="cozumMetni">Çözüm (Her satır bir adım)</label>
-        <textarea id="cozumMetni" placeholder="1. Adım...&#10;2. Adım..."></textarea>
-      </div>
+      <label for="stepsInput">Adım Adım Çözüm</label>
+      <textarea id="stepsInput" placeholder="1. Adım: ...&#10;2. Adım: ...&#10;3. Adım: ..."></textarea>
 
-      <button id="kaydetBtn" type="button">Kaydet</button>
-      <div class="msg" id="mesaj"></div>
+      <div class="actions">
+        <button id="saveBtn" type="button">Soruyu Kaydet</button>
+        <button id="pdfBtn" type="button" class="secondary">PDF Al / Yazdır</button>
+      </div>
+      <div class="status" id="statusText"></div>
     </div>
 
-    <div id="liste"></div>
+    <div id="questionsList"></div>
   </div>
 
   <script type="module">
@@ -509,328 +190,174 @@
       deleteDoc,
       doc,
       query,
-      orderBy,
-      serverTimestamp
+      orderBy
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "FIREBASE_API_KEY",
-      authDomain: "FIREBASE_AUTH_DOMAIN",
-      projectId: "FIREBASE_PROJECT_ID",
-      storageBucket: "FIREBASE_STORAGE_BUCKET",
-      messagingSenderId: "FIREBASE_MESSAGING_SENDER_ID",
-      appId: "FIREBASE_APP_ID"
+      apiKey: "BURAYA_API_KEY_YAZ",
+      authDomain: "soru-vitrini.firebaseapp.com",
+      projectId: "soru-vitrini",
+      storageBucket: "soru-vitrini.firebasestorage.app",
+      messagingSenderId: "643350514290",
+      appId: "BURAYA_APP_ID_YAZ"
     };
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    const sorularRef = collection(db, "sorular");
+    const colRef = collection(db, "sorular");
 
-    const splashEl = document.getElementById("ozarSplash");
-    setTimeout(() => splashEl.classList.add("gizli"), 1300);
+    let selectedLevel = "Tümü";
+    let selectedLesson = "Tümü";
+    let allQuestions = [];
 
-    const DERSLER = [
-      { id: "Tümü", renk: "#0284c7" },
-      { id: "Matematik", renk: "#1d4ed8" },
-      { id: "Geometri", renk: "#047857" },
-      { id: "Fizik", renk: "#b45309" },
-      { id: "Kimya", renk: "#be185d" },
-      { id: "Biyoloji", renk: "#15803d" },
-      { id: "SOS", renk: "#7e22ce" },
-      { id: "Dil Bilgisi", renk: "#be123c" }
-    ];
+    setTimeout(() => {
+      document.getElementById("splash")?.classList.add("hide");
+    }, 900);
 
-    let aktifSeviye = "Tümü";
-    let aktifDers = "Tümü";
-    let tumSorular = [];
-    let soruGorselDataUrl = "";
-    let cozumGorselDataUrl = "";
-
-    const durumEl = document.getElementById("durum");
-    const mesajEl = document.getElementById("mesaj");
-    const listeEl = document.getElementById("liste");
-    const dersSeciciEl = document.getElementById("dersSecici");
-    const seviyeFiltresiEl = document.getElementById("seviyeFiltresi");
-    const seviyeSelect = document.getElementById("seviye");
-    const dersSelect = document.getElementById("ders");
-    const formBaslikEl = document.getElementById("formBaslik");
-    const kaydetBtn = document.getElementById("kaydetBtn");
-    const tumPdfBtn = document.getElementById("tumPdfBtn");
-
-    const soruGorselInput = document.getElementById("soruGorselInput");
-    const soruOnizlemeKutusu = document.getElementById("soruOnizlemeKutusu");
-    const soruOnizlemeImg = document.getElementById("soruOnizlemeImg");
-    const soruGorselKaldirBtn = document.getElementById("soruGorselKaldirBtn");
-
-    const cozumGorselInput = document.getElementById("cozumGorselInput");
-    const cozumOnizlemeKutusu = document.getElementById("cozumOnizlemeKutusu");
-    const cozumOnizlemeImg = document.getElementById("cozumOnizlemeImg");
-    const cozumGorselKaldirBtn = document.getElementById("cozumGorselKaldirBtn");
-
-    function escapeHtml(str = "") {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function ekranGuncelle() {
-      const secili = DERSLER.find((d) => d.id === aktifDers) || DERSLER[0];
-      document.documentElement.style.setProperty("--accent-dark", secili.renk);
-      if (aktifDers !== "Tümü") dersSelect.value = aktifDers;
-      if (aktifSeviye !== "Tümü") seviyeSelect.value = aktifSeviye;
-      formBaslikEl.textContent =
-        aktifDers === "Tümü" ? "Soru Ekle" : `${aktifDers} Ekranı — Soru Ekle`;
-    }
-
-    seviyeFiltresiEl.querySelectorAll(".level-chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        aktifSeviye = btn.dataset.seviye;
-        seviyeFiltresiEl.querySelectorAll(".level-chip").forEach((b) => {
-          b.classList.toggle("active", b === btn);
-        });
-        ekranGuncelle();
-        listeyiCiz();
-      });
-    });
-
-    function dersButonlariniCiz() {
-      dersSeciciEl.innerHTML = "";
-      DERSLER.forEach((d) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "ders-chip" + (aktifDers === d.id ? " active" : "");
-        btn.textContent = d.id;
-        btn.addEventListener("click", () => {
-          aktifDers = d.id;
-          dersButonlariniCiz();
-          ekranGuncelle();
-          listeyiCiz();
-        });
-        dersSeciciEl.appendChild(btn);
-      });
-    }
-
-    // Görseli otomatik sıkıştırıp boyutunu küçültür
-    function gorseliSikistir(file, maxGenislik = 560, kalite = 0.5) {
+    function compressImage(file, maxWidth = 900, quality = 0.72) {
       return new Promise((resolve, reject) => {
+        if (!file) return resolve("");
         const reader = new FileReader();
-        reader.onload = () => {
+        reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
-            let { width, height } = img;
-            if (width > maxGenislik) {
-              height = Math.round((height * maxGenislik) / width);
-              width = maxGenislik;
-            }
+            const scale = Math.min(1, maxWidth / img.width);
             const canvas = document.createElement("canvas");
-            canvas.width = width;
-            canvas.height = height;
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
             const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, width, height);
-            let dataUrl = canvas.toDataURL("image/jpeg", kalite);
-
-            // Hâlâ büyükse ikinci kez küçült
-            if (dataUrl.length > 350000) {
-              const w2 = Math.round(width * 0.7);
-              const h2 = Math.round(height * 0.7);
-              canvas.width = w2;
-              canvas.height = h2;
-              const ctx2 = canvas.getContext("2d");
-              ctx2.drawImage(img, 0, 0, w2, h2);
-              dataUrl = canvas.toDataURL("image/jpeg", 0.42);
-            }
-            resolve(dataUrl);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
           };
           img.onerror = reject;
-          img.src = reader.result;
+          img.src = e.target.result;
         };
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
 
-    soruGorselInput.addEventListener("change", async (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      soruGorselDataUrl = await gorseliSikistir(f);
-      soruOnizlemeImg.src = soruGorselDataUrl;
-      soruOnizlemeKutusu.style.display = "flex";
-    });
+    function renderQuestions() {
+      const listEl = document.getElementById("questionsList");
+      const countBox = document.getElementById("countBox");
 
-    cozumGorselInput.addEventListener("change", async (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      cozumGorselDataUrl = await gorseliSikistir(f);
-      cozumOnizlemeImg.src = cozumGorselDataUrl;
-      cozumOnizlemeKutusu.style.display = "flex";
-    });
-
-    function soruGorselTemizle() {
-      soruGorselDataUrl = "";
-      soruGorselInput.value = "";
-      soruOnizlemeImg.src = "";
-      soruOnizlemeKutusu.style.display = "none";
-    }
-
-    function cozumGorselTemizle() {
-      cozumGorselDataUrl = "";
-      cozumGorselInput.value = "";
-      cozumOnizlemeImg.src = "";
-      cozumOnizlemeKutusu.style.display = "none";
-    }
-
-    soruGorselKaldirBtn.addEventListener("click", soruGorselTemizle);
-    cozumGorselKaldirBtn.addEventListener("click", cozumGorselTemizle);
-
-    function pdfYazdir(kart = null) {
-      document.querySelectorAll(".card.yazdir-secili").forEach((el) => el.classList.remove("yazdir-secili"));
-      if (kart) {
-        document.body.classList.add("tek-kart-yazdir");
-        kart.classList.add("yazdir-secili");
-      } else {
-        document.body.classList.remove("tek-kart-yazdir");
-      }
-      window.print();
-      setTimeout(() => {
-        document.body.classList.remove("tek-kart-yazdir");
-        if (kart) kart.classList.remove("yazdir-secili");
-      }, 300);
-    }
-
-    tumPdfBtn.addEventListener("click", () => pdfYazdir(null));
-
-    function cozumHtml(metin = "") {
-      const adimlar = String(metin)
-        .split("\n")
-        .map((s) => s.trim())
-        .filter(Boolean);
-      if (!adimlar.length) return "";
-      return `
-        <div class="cozum-kutu">
-          <strong>Çözüm</strong>
-          <ol>${adimlar.map((a) => `<li>${escapeHtml(a.replace(/^\d+[\).\-\s]+/, ""))}</li>`).join("")}</ol>
-        </div>
-      `;
-    }
-
-    function gorsellerHtml(sImg, cImg) {
-      const items = [];
-      if (sImg) items.push(`<div class="gorsel-kart"><div class="gorsel-baslik">Soru Görseli</div><img class="soru-gorsel" src="${sImg}" alt="Soru" /></div>`);
-      if (cImg) items.push(`<div class="gorsel-kart"><div class="gorsel-baslik">Çözüm Görseli</div><img class="soru-gorsel" src="${cImg}" alt="Çözüm" /></div>`);
-      return items.length ? `<div class="gorsel-grid">${items.join("")}</div>` : "";
-    }
-
-    function listeyiCiz() {
-      const filtrelenmis = tumSorular.filter((item) => {
-        const sOk = aktifSeviye === "Tümü" || (item.seviye || "TYT") === aktifSeviye;
-        const dOk = aktifDers === "Tümü" || item.ders === aktifDers;
-        return sOk && dOk;
+      const filtered = allQuestions.filter((item) => {
+        const okLevel = selectedLevel === "Tümü" || item.level === selectedLevel;
+        const okLesson = selectedLesson === "Tümü" || item.lesson === selectedLesson;
+        return okLevel && okLesson;
       });
 
-      listeEl.innerHTML = "";
-      if (!filtrelenmis.length) {
-        listeEl.innerHTML = `<div class="card">Kayıtlı soru yok.</div>`;
+      countBox.textContent = `Gösterilen: ${filtered.length} / Toplam: ${allQuestions.length}`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="card">Bu filtrede henüz kayıtlı soru yok.</div>`;
         return;
       }
 
-      filtrelenmis.forEach((item) => {
-        const dMeta = DERSLER.find((x) => x.id === item.ders) || DERSLER[0];
-        const sev = item.seviye || "TYT";
-        const kart = document.createElement("div");
-        kart.className = "card";
-        kart.style.borderLeftColor = dMeta.renk;
-        kart.innerHTML = `
-          <div class="card-top">
-            <div>
-              <span class="badge ${sev === "AYT" ? "badge-ayt" : ""}">${escapeHtml(sev)}</span>
-              <span class="badge">${escapeHtml(item.ders || "")}</span>
-              <strong>${escapeHtml(item.konu || "")}</strong>
-            </div>
-            <div class="card-actions">
-              <button class="btn-pdf kart-pdf-btn" type="button">PDF Al</button>
-              <button class="btn-del" type="button">Sil</button>
+      listEl.innerHTML = filtered
+        .map(
+          (q) => `
+          <div class="question-item">
+            <div class="meta">${q.level || ""} • ${q.lesson || ""}</div>
+            <h3>${q.title || "Başlıksız Soru"}</h3>
+            ${q.questionImage ? `<img class="q-img" src="${q.questionImage}" alt="Soru Görseli" />` : ""}
+            ${q.steps ? `<div class="steps">${q.steps}</div>` : ""}
+            ${q.solutionImage ? `<img class="q-img" src="${q.solutionImage}" alt="Çözüm Görseli" />` : ""}
+            <div class="actions">
+              <button class="danger" type="button" data-id="${q.id}">Sil</button>
             </div>
           </div>
-          ${item.soru ? `<div class="soru-metin">${escapeHtml(item.soru)}</div>` : ""}
-          ${gorsellerHtml(item.gorsel || "", item.cozumGorsel || "")}
-          ${cozumHtml(item.cozum || "")}
-        `;
+        `
+        )
+        .join("");
 
-        kart.querySelector(".kart-pdf-btn").addEventListener("click", () => pdfYazdir(kart));
-        kart.querySelector(".btn-del").addEventListener("click", async () => {
-          await deleteDoc(doc(db, "sorular", item.id));
-          await sorulariGetir();
+      listEl.querySelectorAll("button.danger").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-id");
+          await deleteDoc(doc(db, "sorular", id));
+          await loadQuestions();
         });
-        listeEl.appendChild(kart);
       });
     }
 
-    async function sorulariGetir() {
+    async function loadQuestions() {
+      const statusText = document.getElementById("statusText");
       try {
-        const q = query(sorularRef, orderBy("olusturulmaSirasi", "desc"));
+        const q = query(colRef, orderBy("createdAt", "desc"));
         const snap = await getDocs(q);
-        tumSorular = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        durumEl.textContent = `Firestore bağlı • ${tumSorular.length} soru`;
-        listeyiCiz();
+        allQuestions = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderQuestions();
+        statusText.textContent = "";
       } catch (err) {
-        durumEl.textContent = "Bağlantı hatası";
-        mesajEl.style.color = "#dc2626";
-        mesajEl.textContent = err.message;
+        statusText.textContent = "Veriler yüklenemedi: " + err.message;
       }
     }
 
-    kaydetBtn.addEventListener("click", async () => {
-      const seviye = seviyeSelect.value;
-      const ders = dersSelect.value;
-      const konu = document.getElementById("konu").value.trim();
-      const soru = document.getElementById("soruMetni").value.trim();
-      const cozum = document.getElementById("cozumMetni").value.trim();
+    document.getElementById("saveBtn").addEventListener("click", async () => {
+      const statusText = document.getElementById("statusText");
+      const level = document.getElementById("levelSelect").value;
+      const lesson = document.getElementById("lessonSelect").value;
+      const title = document.getElementById("titleInput").value.trim();
+      const steps = document.getElementById("stepsInput").value.trim();
+      const qFile = document.getElementById("qImageInput").files[0];
+      const sFile = document.getElementById("sImageInput").files[0];
 
-      if (!soru && !soruGorselDataUrl && !cozumGorselDataUrl) {
-        mesajEl.style.color = "#dc2626";
-        mesajEl.textContent = "Soru veya görsel gir.";
+      if (!title && !qFile && !steps) {
+        statusText.textContent = "En az başlık, soru görseli veya çözüm adımı gir.";
         return;
       }
 
-      kaydetBtn.disabled = true;
-      mesajEl.style.color = "#0284c7";
-      mesajEl.textContent = "Kaydediliyor...";
+      statusText.textContent = "Görseller sıkıştırılıyor ve kaydediliyor...";
 
       try {
-        await addDoc(sorularRef, {
-          seviye,
-          ders,
-          konu,
-          soru,
-          gorsel: soruGorselDataUrl,
-          cozumGorsel: cozumGorselDataUrl,
-          cozum,
-          olusturulmaSirasi: Date.now(),
-          olusturulmaTarihi: serverTimestamp()
+        const questionImage = await compressImage(qFile);
+        const solutionImage = await compressImage(sFile);
+
+        await addDoc(colRef, {
+          level,
+          lesson,
+          title,
+          steps,
+          questionImage,
+          solutionImage,
+          createdAt: Date.now()
         });
 
-        document.getElementById("konu").value = "";
-        document.getElementById("soruMetni").value = "";
-        document.getElementById("cozumMetni").value = "";
-        soruGorselTemizle();
-        cozumGorselTemizle();
+        document.getElementById("titleInput").value = "";
+        document.getElementById("stepsInput").value = "";
+        document.getElementById("qImageInput").value = "";
+        document.getElementById("sImageInput").value = "";
 
-        mesajEl.style.color = "#15803d";
-        mesajEl.textContent = "Kaydedildi.";
-        await sorulariGetir();
+        statusText.textContent = "Soru veritabanına kaydedildi.";
+        await loadQuestions();
       } catch (err) {
-        mesajEl.style.color = "#dc2626";
-        mesajEl.textContent = "Hata: " + err.message;
-      } finally {
-        kaydetBtn.disabled = false;
+        statusText.textContent = "Kayıt hatası: " + err.message;
       }
     });
 
-    dersButonlariniCiz();
-    ekranGuncelle();
-    sorulariGetir();
+    document.getElementById("pdfBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.querySelectorAll("#levelTabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#levelTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedLevel = btn.getAttribute("data-level");
+        renderQuestions();
+      });
+    });
+
+    document.querySelectorAll("#lessonTabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#lessonTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedLesson = btn.getAttribute("data-lesson");
+        renderQuestions();
+      });
+    });
+
+    loadQuestions();
   </script>
 </body>
 </html>
