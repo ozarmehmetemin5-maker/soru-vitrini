@@ -8,406 +8,213 @@
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: #f4f6fb; color: #1e293b; }
     header {
-      background: #0f172a; color: #fff; padding: 16px 20px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      background: #0f172a;
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
     header h1 { margin: 0; font-size: 1.25rem; }
     .status { font-size: 0.85rem; color: #cbd5e1; }
-    .container { max-width: 1050px; margin: 20px auto; padding: 0 16px; }
+    .container { max-width: 960px; margin: 20px auto; padding: 0 16px; }
     .box, .card {
-      background: #fff; border-radius: 12px; padding: 16px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06); margin-bottom: 18px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      margin-bottom: 16px;
     }
-    .lessons {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 10px; margin-bottom: 20px;
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
     }
-    .lesson-btn {
-      padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px;
-      background: #fff; color: #0f172a; font-weight: 600; cursor: pointer; text-align: left;
-    }
-    .lesson-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
-    .form-row {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px; margin-bottom: 12px;
-    }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 8px;
-      border: 1px solid #cbd5e1; font-size: 0.95rem; margin-bottom: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
     }
     textarea { min-height: 85px; resize: vertical; }
-    label.file-label {
-      display: block; font-size: 0.88rem; font-weight: 600;
-      margin-bottom: 4px; color: #334155;
-    }
-    .ai-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; background: #f8fafc; border: 1px dashed #94a3b8;
-      padding: 10px 12px; border-radius: 10px; margin-bottom: 12px;
-    }
-    .ai-check {
-      display: flex; align-items: center; gap: 8px; font-size: 0.92rem;
-      font-weight: 600; color: #0f172a; margin: 0; cursor: pointer;
-    }
-    .ai-check input { width: auto; margin: 0; }
-    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     button {
-      padding: 10px 14px; border-radius: 8px; border: none;
-      font-weight: 600; cursor: pointer;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .btn-main { background: #2563eb; color: #fff; }
-    .btn-ai { background: #0d9488; color: #fff; }
-    .btn-pdf { background: #f59e0b; color: #0f172a; }
-    .btn-sub { background: #e2e8f0; color: #0f172a; margin-right: 8px; }
-    .btn-del { background: #dc2626; color: #fff; }
-    .meta { font-size: 0.85rem; color: #64748b; margin-bottom: 8px; }
-    .q-text { font-size: 1.02rem; white-space: pre-line; margin-bottom: 10px; }
-    .q-img, .s-img {
-      max-width: 100%; max-height: 360px; border-radius: 8px;
-      margin: 8px 0 12px; display: block;
+    button:hover { background: #1d4ed8; }
+    .btn-del {
+      background: #dc2626;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      margin-top: 10px;
     }
-    .sol {
-      display: none; background: #eff6ff; border-left: 4px solid #2563eb;
-      padding: 12px; border-radius: 8px; margin-top: 12px; white-space: pre-line;
-    }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
-    @media print {
-      body { background: #fff; color: #000; }
-      header { background: #fff; color: #000; border-bottom: 2px solid #0f172a; padding-left: 0; padding-right: 0; }
-      .status, .lessons, .box, .actions, .header-actions { display: none !important; }
-      .container { max-width: 100%; margin: 0; padding: 0; }
-      .card {
-        box-shadow: none; border: 1px solid #cbd5e1;
-        break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px;
-      }
-      .sol { display: block !important; background: #f8fafc; border-left: 3px solid #0f172a; }
-    }
+    .btn-del:hover { background: #b91c1c; }
+    .meta { font-size: 0.85rem; color: #475569; margin-bottom: 8px; }
+    .msg { font-size: 0.9rem; margin-top: 10px; font-weight: 600; }
   </style>
 </head>
 <body>
   <header>
-    <div>
-      <h1>Soru Vitrini</h1>
-      <div class="status" id="statusText">Bulut Bağlantısı Hazırlanıyor...</div>
-    </div>
-    <div class="header-actions">
-      <button type="button" class="btn-pdf" id="pdfBtn">PDF Olarak Al</button>
-    </div>
+    <h1>Soru Vitrini</h1>
+    <div class="status" id="durum">Bağlanıyor...</div>
   </header>
 
-  <main class="container">
-    <section class="lessons" id="lessons"></section>
-
-    <section class="box">
-      <h2 style="margin-top:0;">Yeni Soru Ekle</h2>
-      <form id="form">
-        <div class="form-row">
-          <div>
-            <label class="file-label">Ders</label>
-            <select id="ders"></select>
-          </div>
-          <div>
-            <label class="file-label">Konu Başlığı</label>
-            <input type="text" id="konu" placeholder="ör. Üçgende Açılar, Katı Cisimler, Yazım Kuralları" required />
-          </div>
+  <div class="container">
+    <div class="box">
+      <h2>Yeni Soru Ekle</h2>
+      <div class="form-grid">
+        <div>
+          <label for="ders">Ders</label>
+          <select id="ders">
+            <option value="TYT Matematik">TYT Matematik</option>
+            <option value="TYT Geometri">TYT Geometri</option>
+            <option value="TYT Fizik">TYT Fizik</option>
+            <option value="TYT Kimya">TYT Kimya</option>
+            <option value="TYT Biyoloji">TYT Biyoloji</option>
+            <option value="AYT Matematik">AYT Matematik</option>
+          </select>
         </div>
-
-        <label class="file-label">Soru Metni</label>
-        <textarea id="soru" placeholder="Soruyu veya kısa notunu yaz..."></textarea>
-
-        <label class="file-label">Soru Görseli (İsteğe bağlı, bulutta ortak görünür)</label>
-        <input type="file" id="soruGorsel" accept="image/*" />
-
-        <div class="ai-bar">
-          <label class="ai-check">
-            <input type="checkbox" id="useAiDraft" />
-            <span>Çözümde isteğe bağlı AI adım taslağı kullan</span>
-          </label>
-          <button type="button" class="btn-ai" id="aiGenerateBtn">AI Adım Taslağı Oluştur</button>
+        <div>
+          <label for="konu">Konu</label>
+          <input id="konu" type="text" placeholder="Örn: Katı Cisimler" />
         </div>
+      </div>
 
-        <label class="file-label">Adım Adım Çözüm</label>
-        <textarea id="cozum" placeholder="1. Adım: ...&#10;2. Adım: ...&#10;3. Adım: Sonuç"></textarea>
+      <div style="margin-bottom: 12px;">
+        <label for="soruMetni">Soru Metni</label>
+        <textarea id="soruMetni" placeholder="Soruyu yaz..."></textarea>
+      </div>
 
-        <label class="file-label">Çözüm Görseli (İsteğe bağlı, bulutta ortak görünür)</label>
-        <input type="file" id="cozumGorsel" accept="image/*" />
+      <div style="margin-bottom: 12px;">
+        <label for="cozumMetni">Çözüm / Adımlar</label>
+        <textarea id="cozumMetni" placeholder="Çözüm adımlarını yaz..."></textarea>
+      </div>
 
-        <button type="submit" class="btn-main">Soruyu Kaydet</button>
-      </form>
-    </section>
+      <button id="kaydetBtn" type="button">Soruyu Kaydet</button>
+      <div class="msg" id="mesaj"></div>
+    </div>
 
-    <section id="liste"></section>
-  </main>
+    <div id="liste"></div>
+  </div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      deleteDoc,
+      doc,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyDWYYOavpEAu5sCZ5ngk1BTZap30KV68ao",
-      authDomain: "soru-vitrini.firebaseapp.com",
-      projectId: "soru-vitrini",
-      storageBucket: "soru-vitrini.firebasestorage.app",
-      messagingSenderId: "643350514290",
-      appId: "1:643350514290:web:05b603deb4f9a9b68010eb",
-      measurementId: "G-BCNZD05ZVN"
+      apiKey: "FIREBASE_API_KEY",
+      authDomain: "FIREBASE_AUTH_DOMAIN",
+      projectId: "FIREBASE_PROJECT_ID",
+      storageBucket: "FIREBASE_STORAGE_BUCKET",
+      messagingSenderId: "FIREBASE_MESSAGING_SENDER_ID",
+      appId: "FIREBASE_APP_ID"
     };
-
-    const DERSLER = [
-      "TYT Matematik",
-      "TYT Geometri",
-      "TYT Türkçe",
-      "Dil Bilgisi",
-      "TYT Fizik",
-      "TYT Kimya",
-      "TYT Biyoloji",
-      "AYT Matematik",
-      "AYT Geometri",
-      "AYT Fizik",
-      "AYT Kimya",
-      "AYT Biyoloji",
-      "TYT / AYT Sosyal"
-    ];
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+    const sorularRef = collection(db, "sorular");
 
-    let seciliDers = DERSLER[0];
-    let bulutSorular = [];
-
-    const lessonsEl = document.getElementById("lessons");
-    const dersSelect = document.getElementById("ders");
+    const durumEl = document.getElementById("durum");
+    const mesajEl = document.getElementById("mesaj");
     const listeEl = document.getElementById("liste");
-    const statusText = document.getElementById("statusText");
-    const useAiDraft = document.getElementById("useAiDraft");
+    const kaydetBtn = document.getElementById("kaydetBtn");
 
-    DERSLER.forEach(d => {
-      const opt = document.createElement("option");
-      opt.value = d;
-      opt.textContent = d;
-      dersSelect.appendChild(opt);
-    });
-
-    function aiAdimTaslagiUret() {
-      const ders = dersSelect.value;
-      const konu = document.getElementById("konu").value.trim() || "Genel Konu";
-      const soru = document.getElementById("soru").value.trim();
-      const hasImg = Boolean(document.getElementById("soruGorsel").files && document.getElementById("soruGorsel").files[0]);
-
-      const ozet = soru
-        ? soru.split("\n")[0].slice(0, 120)
-        : (hasImg ? "Soru görselindeki verilenler ve şekil/grafik" : "Verilen ifadeler");
-
-      return [
-        `[AI Adım Taslağı • ${ders} - ${konu}]`,
-        `1. Adım (Verilenleri Belirle): ${ozet} incelenir; istenen büyüklük veya yargı netleştirilir.`,
-        `2. Adım (Kural / Yöntem Seç): ${konu} ile ilgili temel formül, kural veya çıkarım adımı uygulanır.`,
-        `3. Adım (İşlem ve Kontrol): Ara işlemler sırayla yapılır, birim/koşul kontrolü sağlanır ve sonuç yazılır.`
-      ].join("\n");
-    }
-
-    document.getElementById("aiGenerateBtn").onclick = () => {
-      const taslak = aiAdimTaslagiUret();
-      const cozumEl = document.getElementById("cozum");
-      cozumEl.value = cozumEl.value.trim()
-        ? `${cozumEl.value.trim()}\n\n${taslak}`
-        : taslak;
-      useAiDraft.checked = true;
-    };
-
-    document.getElementById("pdfBtn").onclick = () => {
-      window.print();
-    };
-
-    function gorseliSikistir(inputEl, maxGenislik = 720, kalite = 0.65) {
-      return new Promise((resolve, reject) => {
-        const file = inputEl.files && inputEl.files[0];
-        if (!file) return resolve("");
-
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            let w = img.width;
-            let h = img.height;
-            if (w > maxGenislik) {
-              h = Math.round((h * maxGenislik) / w);
-              w = maxGenislik;
-            }
-            const canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
-            const dataUrl = canvas.toDataURL("image/jpeg", kalite);
-            if (dataUrl.length > 650000) {
-              reject(new Error("Görsel çok büyük; daha küçük bir görsel seçmelisin."));
-              return;
-            }
-            resolve(dataUrl);
-          };
-          img.onerror = () => reject(new Error("Görsel okunamadı."));
-          img.src = reader.result;
-        };
-        reader.onerror = () => reject(new Error("Dosya okunamadı."));
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function dersleriCiz() {
-      lessonsEl.innerHTML = "";
-      DERSLER.forEach(d => {
-        const btn = document.createElement("button");
-        btn.className = "lesson-btn" + (d === seciliDers ? " active" : "");
-        btn.textContent = d;
-        btn.onclick = () => {
-          seciliDers = d;
-          dersSelect.value = d;
-          dersleriCiz();
-          sorulariCiz();
-        };
-        lessonsEl.appendChild(btn);
-      });
-    }
-
-    function sorulariCiz() {
-      const filtre = bulutSorular.filter(s => s.ders === seciliDers);
-      if (filtre.length === 0) {
-        listeEl.innerHTML = `<div class="card"><strong>${seciliDers}</strong> için henüz soru eklenmemiş.</div>`;
-        return;
-      }
-
+    async function sorulariGetir() {
       listeEl.innerHTML = "";
-      filtre.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "card";
+      try {
+        const q = query(sorularRef, orderBy("olusturulmaSirasi", "desc"));
+        const snap = await getDocs(q);
+        durumEl.textContent = `Firestore bağlı • ${snap.size} soru`;
 
-        const meta = document.createElement("div");
-        meta.className = "meta";
-        meta.textContent = `${item.ders} • Konu: ${item.konu}${item.aiKullanildi ? " • AI Taslak" : ""}`;
-        card.appendChild(meta);
-
-        if (item.soru) {
-          const q = document.createElement("div");
-          q.className = "q-text";
-          q.textContent = item.soru;
-          card.appendChild(q);
+        if (snap.empty) {
+          listeEl.innerHTML = `<div class="card">Henüz kayıtlı soru yok.</div>`;
+          return;
         }
 
-        if (item.soruGorsel) {
-          const qImg = document.createElement("img");
-          qImg.className = "q-img";
-          qImg.src = item.soruGorsel;
-          qImg.alt = "Soru görseli";
-          card.appendChild(qImg);
-        }
-
-        const sol = document.createElement("div");
-        sol.className = "sol";
-
-        if (item.cozum) {
-          const cText = document.createElement("div");
-          cText.textContent = item.cozum;
-          sol.appendChild(cText);
-        }
-
-        if (item.cozumGorsel) {
-          const cImg = document.createElement("img");
-          cImg.className = "s-img";
-          cImg.src = item.cozumGorsel;
-          cImg.alt = "Çözüm görseli";
-          sol.appendChild(cImg);
-        }
-
-        if (!item.cozum && !item.cozumGorsel) {
-          sol.textContent = "Çözüm eklenmemiş.";
-        }
-
-        const acBtn = document.createElement("button");
-        acBtn.className = "btn-sub";
-        acBtn.textContent = "Çözümü Göster";
-        acBtn.onclick = () => {
-          const acik = sol.style.display === "block";
-          sol.style.display = acik ? "none" : "block";
-          acBtn.textContent = acik ? "Çözümü Göster" : "Çözümü Gizle";
-        };
-
-        const silBtn = document.createElement("button");
-        silBtn.className = "btn-del";
-        silBtn.textContent = "Sil";
-        silBtn.onclick = async () => {
-          await deleteDoc(doc(db, "sorular", item.id));
-        };
-
-        const actions = document.createElement("div");
-        actions.className = "actions";
-        actions.append(acBtn, silBtn);
-
-        card.append(actions, sol);
-        listeEl.appendChild(card);
-      });
+        snap.forEach((item) => {
+          const d = item.data();
+          const kart = document.createElement("div");
+          kart.className = "card";
+          kart.innerHTML = `
+            <div class="meta"><strong>${d.ders || ""}</strong> • Konu: ${d.konu || "-"}</div>
+            <div><strong>Soru:</strong> ${d.soru || ""}</div>
+            ${d.cozum ? `<div style="margin-top:8px;"><strong>Çözüm:</strong> ${d.cozum}</div>` : ""}
+            <button class="btn-del" type="button">Sil</button>
+          `;
+          kart.querySelector(".btn-del").addEventListener("click", async () => {
+            await deleteDoc(doc(db, "sorular", item.id));
+            await sorulariGetir();
+          });
+          listeEl.appendChild(kart);
+        });
+      } catch (err) {
+        durumEl.textContent = "Bağlantı hatası";
+        mesajEl.style.color = "#dc2626";
+        mesajEl.textContent = "Okuma hatası: " + err.message;
+      }
     }
 
-    onSnapshot(collection(db, "sorular"), (snapshot) => {
-      bulutSorular = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-      bulutSorular.sort((a, b) => (b.olusturulmaSirasi || 0) - (a.olusturulmaSirasi || 0));
-      statusText.textContent = "Firestore Bağlı • Sorular ve Görseller Ortak Görünür";
-      sorulariCiz();
-    }, (err) => {
-      statusText.textContent = "Bağlantı uyarısı: Firestore kurallarını kontrol et";
-      listeEl.innerHTML = `<div class="card">Firestore bağlantısı kurulamadı: ${err.message}</div>`;
+    kaydetBtn.addEventListener("click", async () => {
+      const ders = document.getElementById("ders").value;
+      const konu = document.getElementById("konu").value.trim();
+      const soru = document.getElementById("soruMetni").value.trim();
+      const cozum = document.getElementById("cozumMetni").value.trim();
+
+      if (!soru) {
+        mesajEl.style.color = "#dc2626";
+        mesajEl.textContent = "Lütfen önce soru metni yaz.";
+        return;
+      }
+
+      kaydetBtn.disabled = true;
+      mesajEl.style.color = "#2563eb";
+      mesajEl.textContent = "Kaydediliyor...";
+
+      try {
+        await addDoc(sorularRef, {
+          ders,
+          konu,
+          soru,
+          cozum,
+          olusturulmaSirasi: Date.now(),
+          olusturulmaTarihi: serverTimestamp()
+        });
+
+        document.getElementById("konu").value = "";
+        document.getElementById("soruMetni").value = "";
+        document.getElementById("cozumMetni").value = "";
+        mesajEl.style.color = "#15803d";
+        mesajEl.textContent = "Soru Firestore'a kaydedildi.";
+        await sorulariGetir();
+      } catch (err) {
+        mesajEl.style.color = "#dc2626";
+        mesajEl.textContent = "Kayıt hatası: " + err.message;
+      } finally {
+        kaydetBtn.disabled = false;
+      }
     });
 
-    document.getElementById("form").onsubmit = async e => {
-      e.preventDefault();
-      const soruMetni = document.getElementById("soru").value.trim();
-      let cozumMetni = document.getElementById("cozum").value.trim();
-
-      let soruGorsel = "";
-      let cozumGorsel = "";
-      try {
-        soruGorsel = await gorseliSikistir(document.getElementById("soruGorsel"));
-        cozumGorsel = await gorseliSikistir(document.getElementById("cozumGorsel"));
-      } catch (err) {
-        alert(err.message);
-        return;
-      }
-
-      if (!soruMetni && !soruGorsel) {
-        alert("En azından soru metni veya soru görseli eklemelisin.");
-        return;
-      }
-
-      if (useAiDraft.checked && !cozumMetni) {
-        cozumMetni = aiAdimTaslagiUret();
-      }
-
-      await addDoc(collection(db, "sorular"), {
-        ders: dersSelect.value,
-        konu: document.getElementById("konu").value.trim(),
-        soru: soruMetni,
-        soruGorsel,
-        cozum: cozumMetni,
-        cozumGorsel,
-        aiKullanildi: Boolean(useAiDraft.checked || cozumMetni.includes("[AI Adım Taslağı")),
-        olusturulmaSirasi: Date.now(),
-        olusturulmaTarihi: serverTimestamp()
-      });
-
-      document.getElementById("konu").value = "";
-      document.getElementById("soru").value = "";
-      document.getElementById("soruGorsel").value = "";
-      document.getElementById("cozum").value = "";
-      document.getElementById("cozumGorsel").value = "";
-      useAiDraft.checked = false;
-    };
-
-    dersSelect.value = seciliDers;
-    dersleriCiz();
-    sorulariCiz();
+    sorulariGetir();
   </script>
 </body>
 </html>
