@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Soru Vitrini</title>
+  <title>Soru Vitrini — Geometri & Soru Arşivi</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,9 +12,9 @@
 
     body {
       margin: 0;
-      background: #f4f6fb;
+      background: #f1f5f9;
       color: #0f172a;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     header {
@@ -28,7 +28,7 @@
       gap: 12px;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
 
     header h1 {
@@ -46,16 +46,16 @@
 
     .status {
       font-size: 0.85rem;
-      color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 6px 10px;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 6px 12px;
       border-radius: 999px;
     }
 
     .container {
-      max-width: 1020px;
+      max-width: 1060px;
       margin: 20px auto;
-      padding: 0 16px 40px;
+      padding: 0 16px 48px;
     }
 
     .box, .card {
@@ -75,9 +75,9 @@
 
     .lessons-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .lesson-chip {
@@ -134,8 +134,40 @@
     }
 
     textarea {
-      min-height: 95px;
+      min-height: 90px;
       resize: vertical;
+    }
+
+    .preview-box {
+      margin-top: 8px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px dashed #94a3b8;
+    }
+
+    .preview-img {
+      max-width: 240px;
+      max-height: 180px;
+      border-radius: 8px;
+      display: block;
+      object-fit: contain;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+    }
+
+    .soru-gorsel {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: 10px;
+      display: block;
+      margin: 10px 0 14px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
     }
 
     .btn-row {
@@ -143,6 +175,7 @@
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
+      margin-top: 6px;
     }
 
     button {
@@ -174,6 +207,17 @@
       background: #cbd5e1;
     }
 
+    .btn-pdf {
+      background: #0f766e;
+      color: #ffffff;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+    }
+
+    .btn-pdf:hover {
+      background: #115e59;
+    }
+
     .btn-del {
       background: #dc2626;
       padding: 7px 12px;
@@ -193,6 +237,19 @@
       margin-bottom: 10px;
     }
 
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
     .badge {
       display: inline-block;
       background: #eff6ff;
@@ -204,9 +261,26 @@
       font-weight: 700;
     }
 
+    .badge-geo {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
     .meta {
       font-size: 0.86rem;
       color: #475569;
+    }
+
+    .geo-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #14532d;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
     }
 
     .question-text {
@@ -217,12 +291,21 @@
 
     .solution-box {
       background: #f8fafc;
-      border-left: 3px solid #2563eb;
-      padding: 10px 12px;
+      border-left: 4px solid #2563eb;
+      padding: 12px 14px;
       border-radius: 8px;
-      font-size: 0.93rem;
-      white-space: pre-wrap;
+      font-size: 0.94rem;
       margin-bottom: 12px;
+    }
+
+    .adim-liste {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .adim-liste li {
+      margin-bottom: 6px;
+      white-space: pre-wrap;
     }
 
     .msg {
@@ -237,62 +320,113 @@
       color: #475569;
       padding: 24px 12px;
     }
+
+    @media print {
+      header, .no-print, .card-actions {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff;
+      }
+
+      .container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+
+      body.tek-kart-yazdir .card:not(.yazdir-secili) {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body>
   <header>
     <h1>Soru Vitrini</h1>
     <div class="header-right">
+      <button class="btn-pdf" id="tumPdfBtn" type="button">Listeyi PDF Al</button>
       <div class="status" id="durum">Bağlanıyor...</div>
     </div>
   </header>
 
   <div class="container">
-    <div class="box">
-      <h2>Ders Filtresi</h2>
+    <div class="box no-print">
+      <h2>Ders ve Konu Filtresi</h2>
       <div class="lessons-bar" id="dersFiltreleri"></div>
 
       <div class="form-grid">
         <div>
-          <label for="aramaMetni">Sorularda veya Konularda Ara</label>
-          <input id="aramaMetni" type="text" placeholder="Örn: türev, limit, üçgen..." />
+          <label for="aramaMetni">Soru, Geometri Notu veya Adımlarda Ara</label>
+          <input id="aramaMetni" type="text" placeholder="Örn: üçgen, diklik, pisagor, kesit..." />
         </div>
-        <div style="display: flex; align-items: flex-end;">
+        <div style="display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap;">
           <button class="btn-secondary" id="yenileBtn" type="button">Listeyi Yenile</button>
         </div>
       </div>
     </div>
 
-    <div class="box">
-      <h2>Yeni Soru Ekle</h2>
+    <div class="box no-print">
+      <h2>Yeni Soru ve Adım Adım Çözüm Ekle</h2>
+
       <div class="form-grid">
         <div>
           <label for="ders">Ders</label>
           <select id="ders">
-            <option value="TYT Matematik">TYT Matematik</option>
             <option value="TYT Geometri">TYT Geometri</option>
-            <option value="TYT Türkçe">TYT Türkçe</option>
+            <option value="AYT Geometri">AYT Geometri</option>
+            <option value="TYT Matematik">TYT Matematik</option>
+            <option value="AYT Matematik">AYT Matematik</option>
             <option value="TYT Fizik">TYT Fizik</option>
+            <option value="AYT Fizik">AYT Fizik</option>
             <option value="TYT Kimya">TYT Kimya</option>
             <option value="TYT Biyoloji">TYT Biyoloji</option>
-            <option value="AYT Matematik">AYT Matematik</option>
-            <option value="AYT Fizik">AYT Fizik</option>
           </select>
         </div>
         <div>
           <label for="konu">Konu</label>
-          <input id="konu" type="text" placeholder="Örn: Katı Cisimler / Fonksiyonlar" />
+          <input id="konu" type="text" placeholder="Örn: Üçgende Açılar / Katı Cisimler" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label for="geoSekil">Geometri / Şekil Bilgisi</label>
+          <input id="geoSekil" type="text" placeholder="Örn: ABC dik üçgen, [AB] ⊥ [AC], |BD| = |DC|" />
+        </div>
+        <div>
+          <label for="geoVeriler">Verilenler / Kural ve Bağıntılar</label>
+          <input id="geoVeriler" type="text" placeholder="Örn: m(B) = 30°, Alan = taban × yükseklik / 2" />
         </div>
       </div>
 
       <div class="field">
         <label for="soruMetni">Soru Metni</label>
-        <textarea id="soruMetni" placeholder="Soruyu buraya yaz..."></textarea>
+        <textarea id="soruMetni" placeholder="Soru metnini buraya yaz..."></textarea>
       </div>
 
       <div class="field">
-        <label for="cozumMetni">Çözüm / Notlar</label>
-        <textarea id="cozumMetni" placeholder="Çözüm adımlarını veya kısa notu buraya yaz..."></textarea>
+        <label for="soruGorselInput">Soru / Geometri Şekli Görseli (Opsiyonel)</label>
+        <input id="soruGorselInput" type="file" accept="image/*" />
+        <div class="preview-box" id="onizlemeKutusu">
+          <img id="onizlemeImg" class="preview-img" alt="Seçilen soru görseli önizleme" />
+          <button class="btn-secondary" id="gorselKaldirBtn" type="button">Görseli Kaldır</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="adimCozumMetni">Adım Adım Çözüm (Her satır ayrı bir çözüm adımı olur)</label>
+        <textarea
+          id="adimCozumMetni"
+          placeholder="1. Adım: Verilen açı ve kenarları şekil üzerine yerleştir.&#10;2. Adım: Dik üçgende hipotenüs / açı bağıntısını uygula.&#10;3. Adım: İstenen uzunluğu veya alanı bul."
+        ></textarea>
       </div>
 
       <div class="btn-row">
@@ -336,27 +470,112 @@
 
     const DERSLER = [
       "Tümü",
-      "TYT Matematik",
       "TYT Geometri",
-      "TYT Türkçe",
-      "TYT Fizik",
-      "TYT Kimya",
-      "TYT Biyoloji",
+      "AYT Geometri",
+      "TYT Matematik",
       "AYT Matematik",
-      "AYT Fizik"
+      "TYT Fizik",
+      "AYT Fizik",
+      "TYT Kimya",
+      "TYT Biyoloji"
     ];
 
     let seciliDers = "Tümü";
     let tumSorular = [];
+    let secilenGorselDataUrl = "";
 
     const durumEl = document.getElementById("durum");
     const mesajEl = document.getElementById("mesaj");
     const listeEl = document.getElementById("liste");
     const filtreBarEl = document.getElementById("dersFiltreleri");
     const aramaInput = document.getElementById("aramaMetni");
+    const gorselInput = document.getElementById("soruGorselInput");
+    const onizlemeKutusu = document.getElementById("onizlemeKutusu");
+    const onizlemeImg = document.getElementById("onizlemeImg");
+    const gorselKaldirBtn = document.getElementById("gorselKaldirBtn");
     const kaydetBtn = document.getElementById("kaydetBtn");
     const temizleBtn = document.getElementById("temizleBtn");
     const yenileBtn = document.getElementById("yenileBtn");
+    const tumPdfBtn = document.getElementById("tumPdfBtn");
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function pdfYazdir(kartElementi = null) {
+      document.querySelectorAll(".card.yazdir-secili").forEach((el) => {
+        el.classList.remove("yazdir-secili");
+      });
+
+      if (kartElementi) {
+        document.body.classList.add("tek-kart-yazdir");
+        kartElementi.classList.add("yazdir-secili");
+      } else {
+        document.body.classList.remove("tek-kart-yazdir");
+      }
+
+      window.print();
+
+      setTimeout(() => {
+        document.body.classList.remove("tek-kart-yazdir");
+        if (kartElementi) kartElementi.classList.remove("yazdir-secili");
+      }, 400);
+    }
+
+    tumPdfBtn.addEventListener("click", () => pdfYazdir(null));
+
+    function gorseliSikistir(file, maxGenislik = 900, kalite = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxGenislik) {
+              height = Math.round((height * maxGenislik) / width);
+              width = maxGenislik;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", kalite));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    gorselInput.addEventListener("change", async (e) => {
+      const dosya = e.target.files?.[0];
+      if (!dosya) return;
+      try {
+        mesajEl.style.color = "#2563eb";
+        mesajEl.textContent = "Görsel hazırlanıyor...";
+        secilenGorselDataUrl = await gorseliSikistir(dosya);
+        onizlemeImg.src = secilenGorselDataUrl;
+        onizlemeKutusu.style.display = "flex";
+        mesajEl.textContent = "";
+      } catch (err) {
+        mesajEl.style.color = "#dc2626";
+        mesajEl.textContent = "Görsel okunamadı: " + err.message;
+      }
+    });
+
+    gorselKaldirBtn.addEventListener("click", () => {
+      secilenGorselDataUrl = "";
+      gorselInput.value = "";
+      onizlemeImg.src = "";
+      onizlemeKutusu.style.display = "none";
+    });
 
     function dersButonlariniCiz() {
       filtreBarEl.innerHTML = "";
@@ -374,12 +593,22 @@
       });
     }
 
-    function escapeHtml(str = "") {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function adimlariHtmlYap(adimMetni = "") {
+      const satirlar = String(adimMetni)
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      if (satirlar.length === 0) return "";
+
+      return `
+        <div class="solution-box">
+          <strong>Adım Adım Çözüm</strong>
+          <ol class="adim-liste">
+            ${satirlar.map((adim) => `<li>${escapeHtml(adim.replace(/^\d+[\).\-\s]+/, ""))}</li>`).join("")}
+          </ol>
+        </div>
+      `;
     }
 
     function listeyiCiz() {
@@ -391,7 +620,9 @@
           !aranan ||
           (item.soru || "").toLowerCase().includes(aranan) ||
           (item.konu || "").toLowerCase().includes(aranan) ||
-          (item.cozum || "").toLowerCase().includes(aranan);
+          (item.geoSekil || "").toLowerCase().includes(aranan) ||
+          (item.geoVeriler || "").toLowerCase().includes(aranan) ||
+          (item.adimCozum || "").toLowerCase().includes(aranan);
         return dersUygun && metinUygun;
       });
 
@@ -407,23 +638,46 @@
       }
 
       filtrelenmis.forEach((item) => {
+        const geoSatirlari = [
+          item.geoSekil ? `Şekil / Geometrik Yapı: ${item.geoSekil}` : "",
+          item.geoVeriler ? `Verilenler / Bağıntılar: ${item.geoVeriler}` : ""
+        ].filter(Boolean);
+
         const kart = document.createElement("div");
         kart.className = "card";
         kart.innerHTML = `
           <div class="card-top">
-            <div>
+            <div class="badges">
               <span class="badge">${escapeHtml(item.ders || "Genel")}</span>
-              <span class="meta"> • Konu: <strong>${escapeHtml(item.konu || "Belirtilmemiş")}</strong></span>
+              ${(item.ders || "").includes("Geometri") ? `<span class="badge badge-geo">GEO</span>` : ""}
+              <span class="meta">Konu: <strong>${escapeHtml(item.konu || "Belirtilmemiş")}</strong></span>
             </div>
-            <button class="btn-del" type="button">Sil</button>
+            <div class="card-actions">
+              <button class="btn-pdf kart-pdf-btn" type="button">PDF Al</button>
+              <button class="btn-del" type="button">Sil</button>
+            </div>
           </div>
-          <div class="question-text">${escapeHtml(item.soru || "")}</div>
+
           ${
-            item.cozum
-              ? `<div class="solution-box"><strong>Çözüm / Not:</strong>\n${escapeHtml(item.cozum)}</div>`
+            geoSatirlari.length > 0
+              ? `<div class="geo-box">${escapeHtml(geoSatirlari.join("\n"))}</div>`
               : ""
           }
+
+          ${item.soru ? `<div class="question-text">${escapeHtml(item.soru)}</div>` : ""}
+
+          ${
+            item.gorsel
+              ? `<img class="soru-gorsel" src="${item.gorsel}" alt="Soru görseli" />`
+              : ""
+          }
+
+          ${adimlariHtmlYap(item.adimCozum || item.cozum || "")}
         `;
+
+        kart.querySelector(".kart-pdf-btn").addEventListener("click", () => {
+          pdfYazdir(kart);
+        });
 
         kart.querySelector(".btn-del").addEventListener("click", async () => {
           try {
@@ -456,12 +710,20 @@
     kaydetBtn.addEventListener("click", async () => {
       const ders = document.getElementById("ders").value;
       const konu = document.getElementById("konu").value.trim();
+      const geoSekil = document.getElementById("geoSekil").value.trim();
+      const geoVeriler = document.getElementById("geoVeriler").value.trim();
       const soru = document.getElementById("soruMetni").value.trim();
-      const cozum = document.getElementById("cozumMetni").value.trim();
+      const adimCozum = document.getElementById("adimCozumMetni").value.trim();
 
-      if (!soru) {
+      if (!soru && !secilenGorselDataUrl) {
         mesajEl.style.color = "#dc2626";
-        mesajEl.textContent = "Lütfen önce soru metnini gir.";
+        mesajEl.textContent = "Soru metni yaz veya bir soru görseli seç.";
+        return;
+      }
+
+      if (secilenGorselDataUrl && secilenGorselDataUrl.length > 900000) {
+        mesajEl.style.color = "#dc2626";
+        mesajEl.textContent = "Görsel boyutu Firestore limitini aşıyor; daha küçük bir görsel seç.";
         return;
       }
 
@@ -473,18 +735,27 @@
         await addDoc(sorularRef, {
           ders,
           konu,
+          geoSekil,
+          geoVeriler,
           soru,
-          cozum,
+          gorsel: secilenGorselDataUrl,
+          adimCozum,
           olusturulmaSirasi: Date.now(),
           olusturulmaTarihi: serverTimestamp()
         });
 
         document.getElementById("konu").value = "";
+        document.getElementById("geoSekil").value = "";
+        document.getElementById("geoVeriler").value = "";
         document.getElementById("soruMetni").value = "";
-        document.getElementById("cozumMetni").value = "";
+        document.getElementById("adimCozumMetni").value = "";
+        secilenGorselDataUrl = "";
+        gorselInput.value = "";
+        onizlemeImg.src = "";
+        onizlemeKutusu.style.display = "none";
 
         mesajEl.style.color = "#15803d";
-        mesajEl.textContent = "Soru veritabanına kaydedildi.";
+        mesajEl.textContent = "Soru, görsel ve adım adım çözüm Firestore'a kaydedildi.";
         await sorulariGetir();
       } catch (err) {
         mesajEl.style.color = "#dc2626";
@@ -496,8 +767,14 @@
 
     temizleBtn.addEventListener("click", () => {
       document.getElementById("konu").value = "";
+      document.getElementById("geoSekil").value = "";
+      document.getElementById("geoVeriler").value = "";
       document.getElementById("soruMetni").value = "";
-      document.getElementById("cozumMetni").value = "";
+      document.getElementById("adimCozumMetni").value = "";
+      secilenGorselDataUrl = "";
+      gorselInput.value = "";
+      onizlemeImg.src = "";
+      onizlemeKutusu.style.display = "none";
       mesajEl.textContent = "";
     });
 
