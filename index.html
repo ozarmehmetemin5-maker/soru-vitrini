@@ -3,24 +3,121 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Soru Vitrini — Özel Ders Ekranları</title>
+  <title>OZAR — Soru Vitrini</title>
   <style>
     * {
       box-sizing: border-box;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
+    :root {
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --surface: #ffffff;
+      --bg: #0b1120;
+      --text: #0f172a;
+    }
+
     body {
       margin: 0;
-      background: #f1f5f9;
-      color: #0f172a;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.16), transparent 38%),
+        #0b1120;
+      color: var(--text);
       line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Havalı Açılış Ekranı: OZAR */
+    .ozar-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.25), transparent 55%),
+        linear-gradient(135deg, #050816 0%, #0f172a 55%, #1e1b4b 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s ease;
+    }
+
+    .ozar-splash.gizli {
+      opacity: 0;
+      transform: scale(1.05);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .ozar-ring {
+      width: 190px;
+      height: 190px;
+      clip-path: polygon(18% 0%, 100% 0%, 82% 100%, 0% 100%);
+      background: linear-gradient(135deg, #38bdf8, #818cf8, #f472b6);
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      animation: ozarPulse 1.8s ease-in-out infinite alternate;
+    }
+
+    .ozar-inner {
+      width: 100%;
+      height: 100%;
+      background: #070c1a;
+      clip-path: polygon(18% 0%, 100% 0%, 82% 100%, 0% 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ozar-logo {
+      font-size: 3.1rem;
+      font-weight: 900;
+      letter-spacing: 0.24em;
+      padding-left: 0.24em;
+      background: linear-gradient(90deg, #ffffff, #7dd3fc, #e879f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 28px rgba(56, 189, 248, 0.35);
+    }
+
+    .ozar-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    .ozar-skip {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    @keyframes ozarPulse {
+      from { transform: translateY(0px) scale(0.98); }
+      to { transform: translateY(-4px) scale(1.02); }
     }
 
     header {
-      background: #0f172a;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
       color: #ffffff;
-      padding: 16px 20px;
+      padding: 15px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -29,11 +126,28 @@
       position: sticky;
       top: 0;
       z-index: 20;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-tag {
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+      color: #050816;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      padding: 6px 12px;
+      clip-path: polygon(14% 0%, 100% 0%, 86% 100%, 0% 100%);
+      font-size: 0.95rem;
     }
 
     header h1 {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 700;
     }
 
@@ -45,7 +159,7 @@
     }
 
     .status {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: #e2e8f0;
       background: rgba(255, 255, 255, 0.1);
       padding: 6px 12px;
@@ -53,30 +167,58 @@
     }
 
     .container {
-      max-width: 1080px;
-      margin: 20px auto;
-      padding: 0 16px 52px;
+      max-width: 1100px;
+      margin: 22px auto;
+      padding: 0 16px 56px;
     }
 
-    .box, .card {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    /* Özel şekilli paneller ve kartlar */
+    .shaped-box, .card {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 22px 6px 22px 6px;
+      padding: 18px 20px;
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.28);
       margin-bottom: 18px;
-      border: 1px solid #e2e8f0;
+      border-left: 5px solid var(--accent);
+      border-top: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
     }
 
-    .box h2, .box h3 {
+    .shaped-box h2, .shaped-box h3 {
       margin-top: 0;
       margin-bottom: 12px;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
+    }
+
+    .level-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .level-chip {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .level-chip.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
     }
 
     .screen-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+      gap: 9px;
       margin-bottom: 14px;
     }
 
@@ -85,23 +227,29 @@
       border: 1px solid #cbd5e1;
       background: #ffffff;
       color: #0f172a;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
+      clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+      font-size: 0.86rem;
+      font-weight: 800;
       cursor: pointer;
       text-align: center;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .screen-chip:hover {
+      transform: translateY(-1px);
     }
 
     .screen-chip.active {
-      background: #1d4ed8;
+      background: var(--accent-dark);
       color: #ffffff;
-      border-color: #1d4ed8;
+      border-color: var(--accent-dark);
     }
 
     .special-banner {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
+      background: linear-gradient(120deg, #f8fafc, #eff6ff);
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--accent-dark);
+      border-radius: 14px 4px 14px 4px;
       padding: 12px 14px;
       margin-bottom: 14px;
       display: flex;
@@ -112,7 +260,7 @@
     }
 
     .special-banner strong {
-      color: #1e3a8a;
+      color: #0f172a;
       font-size: 0.98rem;
     }
 
@@ -123,7 +271,7 @@
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
       margin-bottom: 12px;
     }
@@ -134,8 +282,8 @@
 
     label {
       display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.89rem;
+      font-weight: 700;
       margin-bottom: 5px;
       color: #1e293b;
     }
@@ -152,8 +300,8 @@
 
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      border-color: var(--accent-dark);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
     }
 
     textarea {
@@ -165,7 +313,7 @@
       margin-top: 8px;
       display: none;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       background: #f8fafc;
       padding: 10px;
@@ -174,8 +322,8 @@
     }
 
     .preview-img {
-      max-width: 220px;
-      max-height: 165px;
+      max-width: 210px;
+      max-height: 160px;
       border-radius: 8px;
       display: block;
       object-fit: contain;
@@ -185,7 +333,7 @@
 
     .gorsel-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 14px;
       margin: 12px 0 14px;
     }
@@ -193,13 +341,13 @@
     .gorsel-kart {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 10px;
     }
 
     .gorsel-baslik {
       font-size: 0.82rem;
-      font-weight: 700;
+      font-weight: 800;
       color: #334155;
       margin-bottom: 6px;
     }
@@ -223,18 +371,18 @@
     }
 
     button {
-      background: #2563eb;
+      background: var(--accent-dark);
       color: #ffffff;
       border: none;
       padding: 10px 16px;
       border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.92rem;
+      font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
     }
 
     button:hover {
-      background: #1d4ed8;
+      filter: brightness(0.94);
     }
 
     button:disabled {
@@ -247,29 +395,17 @@
       color: #0f172a;
     }
 
-    .btn-secondary:hover {
-      background: #cbd5e1;
-    }
-
     .btn-pdf {
       background: #0f766e;
       color: #ffffff;
       padding: 7px 12px;
-      font-size: 0.85rem;
-    }
-
-    .btn-pdf:hover {
-      background: #115e59;
+      font-size: 0.84rem;
     }
 
     .btn-del {
       background: #dc2626;
       padding: 7px 12px;
-      font-size: 0.85rem;
-    }
-
-    .btn-del:hover {
-      background: #b91c1c;
+      font-size: 0.84rem;
     }
 
     .card-top {
@@ -301,8 +437,20 @@
       border: 1px solid #bfdbfe;
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .badge-tyt {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .badge-ayt {
+      background: #ede9fe;
+      color: #5b21b6;
+      border-color: #ddd6fe;
     }
 
     .badge-ozel {
@@ -335,7 +483,7 @@
 
     .solution-box {
       background: #f8fafc;
-      border-left: 4px solid #2563eb;
+      border-left: 4px solid var(--accent-dark);
       padding: 12px 14px;
       border-radius: 8px;
       font-size: 0.94rem;
@@ -355,7 +503,7 @@
     .msg {
       margin-top: 10px;
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
       min-height: 20px;
     }
 
@@ -366,7 +514,7 @@
     }
 
     @media print {
-      header, .no-print, .card-actions {
+      header, .ozar-splash, .no-print, .card-actions {
         display: none !important;
       }
 
@@ -393,8 +541,22 @@
   </style>
 </head>
 <body>
+  <!-- Açılış Ekranı -->
+  <div class="ozar-splash" id="ozarSplash">
+    <div class="ozar-ring">
+      <div class="ozar-inner">
+        <div class="ozar-logo">OZAR</div>
+        <div class="ozar-sub">TYT • AYT • SORU VİTRİNİ</div>
+      </div>
+    </div>
+    <button class="ozar-skip" id="ozarGecBtn" type="button">Vitrine Geç</button>
+  </div>
+
   <header>
-    <h1>Soru Vitrini</h1>
+    <div class="brand-wrap">
+      <div class="brand-tag">OZAR</div>
+      <h1>Soru Vitrini</h1>
+    </div>
     <div class="header-right">
       <button class="btn-pdf" id="tumPdfBtn" type="button">Listeyi PDF Al</button>
       <div class="status" id="durum">Bağlanıyor...</div>
@@ -402,14 +564,21 @@
   </header>
 
   <div class="container">
-    <div class="box no-print">
-      <h2>Özel Ders Ekranı Seç</h2>
+    <div class="shaped-box no-print">
+      <h2>TYT / AYT ve Özel Ders Ekranı</h2>
+
+      <div class="level-bar" id="seviyeFiltresi">
+        <button type="button" class="level-chip active" data-seviye="Tümü">Tümü</button>
+        <button type="button" class="level-chip" data-seviye="TYT">TYT</button>
+        <button type="button" class="level-chip" data-seviye="AYT">AYT</button>
+      </div>
+
       <div class="screen-bar" id="ekranSecici"></div>
 
       <div class="special-banner" id="ozelEkranBilgi">
         <div>
           <strong id="ozelEkranBaslik">Tümü — Genel Çalışma Ekranı</strong><br />
-          <span id="ozelEkranAciklama">Tüm dersleri görüntüleyebilir veya özel bir ders ekranına geçebilirsin.</span>
+          <span id="ozelEkranAciklama">TYT/AYT seviyesine ve ders ekranına göre soruları filtreleyebilirsin.</span>
         </div>
         <button class="btn-secondary" id="yenileBtn" type="button">Listeyi Yenile</button>
       </div>
@@ -420,10 +589,18 @@
       </div>
     </div>
 
-    <div class="box no-print">
+    <div class="shaped-box no-print">
       <h2 id="formBaslik">Yeni Soru ve Adım Adım Çözüm Ekle</h2>
 
       <div class="form-grid">
+        <div>
+          <label for="seviye">Sınav Seviyesi</label>
+          <select id="seviye">
+            <option value="TYT">TYT</option>
+            <option value="AYT">AYT</option>
+          </select>
+        </div>
+
         <div>
           <label for="ders">Ders / Alan</label>
           <select id="ders">
@@ -436,6 +613,7 @@
             <option value="Dil Bilgisi">Dil Bilgisi</option>
           </select>
         </div>
+
         <div>
           <label for="konu">Konu</label>
           <input id="konu" type="text" placeholder="Örn: Fonksiyonlar / Üçgenler / Ögeler" />
@@ -444,12 +622,12 @@
 
       <div class="form-grid">
         <div>
-          <label id="ozelAlan1Label" for="ozelAlan1">Özel Alan 1 (Şekil / Kural / Kavram)</label>
-          <input id="ozelAlan1" type="text" placeholder="Derse göre özel not veya kural..." />
+          <label id="ozelAlan1Label" for="ozelAlan1">Özel Alan 1</label>
+          <input id="ozelAlan1" type="text" placeholder="Derse özel kural, şekil veya kavram..." />
         </div>
         <div>
-          <label id="ozelAlan2Label" for="ozelAlan2">Özel Alan 2 (Verilenler / Yöntem / İpucu)</label>
-          <input id="ozelAlan2" type="text" placeholder="Verilenler, formül veya dikkat edilecek yer..." />
+          <label id="ozelAlan2Label" for="ozelAlan2">Özel Alan 2</label>
+          <input id="ozelAlan2" type="text" placeholder="Verilenler, yöntem veya dikkat edilecek yer..." />
         </div>
       </div>
 
@@ -525,58 +703,81 @@
     const db = getFirestore(app);
     const sorularRef = collection(db, "sorular");
 
+    // OZAR açılış ekranı yönetimi
+    const splashEl = document.getElementById("ozarSplash");
+    const ozarGecBtn = document.getElementById("ozarGecBtn");
+    function splashKapat() {
+      splashEl.classList.add("gizli");
+    }
+    ozarGecBtn.addEventListener("click", splashKapat);
+    setTimeout(splashKapat, 1600);
+
     const EKRANLAR = [
       {
         id: "Tümü",
         label: "Tümü",
+        accent: "#38bdf8",
+        accentDark: "#0284c7",
         baslik: "Tümü — Genel Soru Vitrini",
-        aciklama: "Tüm derslere ait kayıtlı sorular ve çözümler görüntülenir.",
-        alan1: "Özel Alan 1 (Şekil / Kural / Kavram)",
+        aciklama: "Tüm ders ve TYT/AYT sorularını görüntüleyebilirsin.",
+        alan1: "Özel Alan 1 (Kural / Şekil / Kavram)",
         alan2: "Özel Alan 2 (Verilenler / Yöntem / İpucu)"
       },
       {
         id: "Matematik",
         label: "Matematik",
+        accent: "#3b82f6",
+        accentDark: "#1d4ed8",
         baslik: "Matematik Özel Ekranı",
-        aciklama: "Denklem, fonksiyon, çarpanlara ayırma ve işlem adımlarına odaklanan özel ekran.",
-        alan1: "Kullanılan Formül / Kural",
-        alan2: "Çözüm Yöntemi / Kök veya Değer Notu"
+        aciklama: "Denklem, fonksiyon, polinom, türev/integral ve işlem adımları için özel ekran.",
+        alan1: "Kullanılan Formül / Teorem",
+        alan2: "Çözüm Yöntemi / Kritik Değer Notu"
       },
       {
         id: "Geometri",
         label: "Geometri",
+        accent: "#10b981",
+        accentDark: "#047857",
         baslik: "Geometri (GEO) Özel Ekranı",
-        aciklama: "Şekil özellikleri, açılar, uzunluklar ve yardımcı çizimlere odaklanan özel ekran.",
+        aciklama: "Şekil özellikleri, açılar, uzunluklar ve yardımcı çizimler için özel ekran.",
         alan1: "Şekil / Geometrik Yapı",
         alan2: "Verilenler / Açı-Kenar Bağıntıları"
       },
       {
         id: "Fizik",
         label: "Fizik",
+        accent: "#f59e0b",
+        accentDark: "#b45309",
         baslik: "Fizik Özel Ekranı",
-        aciklama: "Kuvvet, hareket, enerji ve elektrik bağıntıları için özel çalışma ekranı.",
-        alan1: "Fizik Yasası / Formül",
+        aciklama: "Kuvvet, hareket, enerji ve elektrik bağıntıları için özel ekran.",
+        alan1: "Fizik Yasası / Bağıntı",
         alan2: "Birimler / Verilen Büyüklükler"
       },
       {
         id: "Kimya",
         label: "Kimya",
+        accent: "#ec4899",
+        accentDark: "#be185d",
         baslik: "Kimya Özel Ekranı",
-        aciklama: "Tepkimeler, mol/derişim hesapları ve bağ/periyodik sistem notları için özel ekran.",
+        aciklama: "Tepkimeler, mol/derişim hesapları ve bağ/periyodik sistem için özel ekran.",
         alan1: "Tepkime / Kural / Kavram",
         alan2: "Stokiyometri / Koşul Notu"
       },
       {
         id: "Biyoloji",
         label: "Biyoloji",
+        accent: "#22c55e",
+        accentDark: "#15803d",
         baslik: "Biyoloji Özel Ekranı",
-        aciklama: "Hücre, sistemler, genetik ve ekoloji kavramları için özel çalışma ekranı.",
+        aciklama: "Hücre, sistemler, genetik ve ekoloji kavramları için özel ekran.",
         alan1: "Biyolojik Süreç / Yapı",
         alan2: "İstisna / Kavram Notu"
       },
       {
         id: "SOS",
         label: "SOS",
+        accent: "#a855f7",
+        accentDark: "#7e22ce",
         baslik: "SOS (Sosyal Bilimler) Özel Ekranı",
         aciklama: "Tarih, Coğrafya, Felsefe ve Din kültürü soruları için özel ekran.",
         alan1: "Dönem / Bölge / Akım veya Kavram",
@@ -585,6 +786,8 @@
       {
         id: "Dil Bilgisi",
         label: "Dil Bilgisi",
+        accent: "#f43f5e",
+        accentDark: "#be123c",
         baslik: "Dil Bilgisi Özel Ekranı",
         aciklama: "Sözcük türleri, cümlenin ögeleri, yazım ve noktalama kuralları için özel ekran.",
         alan1: "Dil Bilgisi Kuralı / Öge / Tür",
@@ -592,6 +795,7 @@
       }
     ];
 
+    let aktifSeviye = "Tümü";
     let aktifEkran = "Tümü";
     let tumSorular = [];
     let soruGorselDataUrl = "";
@@ -600,12 +804,14 @@
     const durumEl = document.getElementById("durum");
     const mesajEl = document.getElementById("mesaj");
     const listeEl = document.getElementById("liste");
+    const seviyeFiltresiEl = document.getElementById("seviyeFiltresi");
     const ekranSeciciEl = document.getElementById("ekranSecici");
     const ozelEkranBaslikEl = document.getElementById("ozelEkranBaslik");
     const ozelEkranAciklamaEl = document.getElementById("ozelEkranAciklama");
     const formBaslikEl = document.getElementById("formBaslik");
     const ozelAlan1Label = document.getElementById("ozelAlan1Label");
     const ozelAlan2Label = document.getElementById("ozelAlan2Label");
+    const seviyeSelect = document.getElementById("seviye");
     const dersSelect = document.getElementById("ders");
     const aramaInput = document.getElementById("aramaMetni");
 
@@ -638,19 +844,40 @@
 
     function ozelEkranGuncelle() {
       const info = ekranBilgisiGetir(aktifEkran);
-      ozelEkranBaslikEl.textContent = info.baslik;
+      document.documentElement.style.setProperty("--accent", info.accent);
+      document.documentElement.style.setProperty("--accent-dark", info.accentDark);
+
+      ozelEkranBaslikEl.textContent =
+        aktifSeviye === "Tümü" ? info.baslik : `${aktifSeviye} • ${info.baslik}`;
       ozelEkranAciklamaEl.textContent = info.aciklama;
+
+      const seviyeEk = aktifSeviye !== "Tümü" ? `${aktifSeviye} ` : "";
       formBaslikEl.textContent =
         aktifEkran === "Tümü"
-          ? "Yeni Soru ve Adım Adım Çözüm Ekle"
-          : `${info.label} Ekranında Yeni Soru Ekle`;
+          ? `${seviyeEk}Yeni Soru ve Adım Adım Çözüm Ekle`
+          : `${seviyeEk}${info.label} Ekranında Yeni Soru Ekle`;
+
       ozelAlan1Label.textContent = info.alan1;
       ozelAlan2Label.textContent = info.alan2;
 
       if (aktifEkran !== "Tümü") {
         dersSelect.value = aktifEkran;
       }
+      if (aktifSeviye !== "Tümü") {
+        seviyeSelect.value = aktifSeviye;
+      }
     }
+
+    seviyeFiltresiEl.querySelectorAll(".level-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        aktifSeviye = btn.dataset.seviye;
+        seviyeFiltresiEl.querySelectorAll(".level-chip").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+        ozelEkranGuncelle();
+        listeyiCiz();
+      });
+    });
 
     function ekranButonlariniCiz() {
       ekranSeciciEl.innerHTML = "";
@@ -721,7 +948,7 @@
       const dosya = e.target.files?.[0];
       if (!dosya) return;
       try {
-        mesajEl.style.color = "#2563eb";
+        mesajEl.style.color = "#0284c7";
         mesajEl.textContent = "Soru görseli hazırlanıyor...";
         soruGorselDataUrl = await gorseliSikistir(dosya);
         soruOnizlemeImg.src = soruGorselDataUrl;
@@ -737,7 +964,7 @@
       const dosya = e.target.files?.[0];
       if (!dosya) return;
       try {
-        mesajEl.style.color = "#2563eb";
+        mesajEl.style.color = "#0284c7";
         mesajEl.textContent = "Çözüm görseli hazırlanıyor...";
         cozumGorselDataUrl = await gorseliSikistir(dosya);
         cozumOnizlemeImg.src = cozumGorselDataUrl;
@@ -810,6 +1037,7 @@
       const aranan = aramaInput.value.trim().toLowerCase();
 
       const filtrelenmis = tumSorular.filter((item) => {
+        const seviyeUygun = aktifSeviye === "Tümü" || (item.seviye || "TYT") === aktifSeviye;
         const dersUygun = aktifEkran === "Tümü" || item.ders === aktifEkran;
         const metinUygun =
           !aranan ||
@@ -818,7 +1046,7 @@
           (item.ozelAlan1 || item.geoSekil || "").toLowerCase().includes(aranan) ||
           (item.ozelAlan2 || item.geoVeriler || "").toLowerCase().includes(aranan) ||
           (item.adimCozum || "").toLowerCase().includes(aranan);
-        return dersUygun && metinUygun;
+        return seviyeUygun && dersUygun && metinUygun;
       });
 
       listeEl.innerHTML = "";
@@ -826,7 +1054,7 @@
       if (filtrelenmis.length === 0) {
         listeEl.innerHTML = `
           <div class="card empty-state">
-            Bu ekranda veya aramada kayıtlı soru bulunamadı.
+            Bu TYT/AYT ve ders ekranında kayıtlı soru bulunamadı.
           </div>
         `;
         return;
@@ -834,6 +1062,7 @@
 
       filtrelenmis.forEach((item) => {
         const ekranMeta = ekranBilgisiGetir(item.ders);
+        const seviyeDeger = item.seviye || "TYT";
         const alan1Deger = item.ozelAlan1 || item.geoSekil || "";
         const alan2Deger = item.ozelAlan2 || item.geoVeriler || "";
 
@@ -847,9 +1076,11 @@
 
         const kart = document.createElement("div");
         kart.className = "card";
+        kart.style.borderLeftColor = ekranMeta.accentDark;
         kart.innerHTML = `
           <div class="card-top">
             <div class="badges">
+              <span class="badge ${seviyeDeger === "AYT" ? "badge-ayt" : "badge-tyt"}">${escapeHtml(seviyeDeger)}</span>
               <span class="badge">${escapeHtml(item.ders || "Genel")}</span>
               <span class="badge badge-ozel">${escapeHtml((item.ders || "EKRAN").toUpperCase())}</span>
               <span class="meta">Konu: <strong>${escapeHtml(item.konu || "Belirtilmemiş")}</strong></span>
@@ -906,6 +1137,7 @@
     }
 
     kaydetBtn.addEventListener("click", async () => {
+      const seviye = seviyeSelect.value;
       const ders = dersSelect.value;
       const konu = document.getElementById("konu").value.trim();
       const ozelAlan1 = document.getElementById("ozelAlan1").value.trim();
@@ -927,11 +1159,12 @@
       }
 
       kaydetBtn.disabled = true;
-      mesajEl.style.color = "#2563eb";
+      mesajEl.style.color = "#0284c7";
       mesajEl.textContent = "Firestore'a kaydediliyor...";
 
       try {
         await addDoc(sorularRef, {
+          seviye,
           ders,
           konu,
           ozelAlan1,
@@ -953,7 +1186,7 @@
         cozumGorselTemizle();
 
         mesajEl.style.color = "#15803d";
-        mesajEl.textContent = "Soru, görseller ve adım adım çözüm Firestore'a kaydedildi.";
+        mesajEl.textContent = `${seviye} ${ders} sorusu Firestore'a kaydedildi.`;
         await sorulariGetir();
       } catch (err) {
         mesajEl.style.color = "#dc2626";
