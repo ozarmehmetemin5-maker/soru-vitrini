@@ -5,71 +5,264 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Soru Vitrini</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f4f6fb; color: #1e293b; }
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f6fb;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
     header {
       background: #0f172a;
-      color: #fff;
+      color: #ffffff;
       padding: 16px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
-    header h1 { margin: 0; font-size: 1.25rem; }
-    .status { font-size: 0.85rem; color: #cbd5e1; }
-    .container { max-width: 960px; margin: 20px auto; padding: 0 16px; }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+
     .box, .card {
-      background: #fff;
-      border-radius: 12px;
-      padding: 16px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+      margin-bottom: 18px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .box h2, .box h3 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 1.1rem;
+    }
+
+    .lessons-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
       margin-bottom: 16px;
     }
+
+    .lesson-chip {
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .lesson-chip.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
       margin-bottom: 12px;
     }
-    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #1e293b;
+    }
+
     input, select, textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.95rem;
+      background: #ffffff;
+      color: #0f172a;
     }
-    textarea { min-height: 85px; resize: vertical; }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
     button {
       background: #2563eb;
-      color: #fff;
+      color: #ffffff;
       border: none;
       padding: 10px 16px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-weight: 600;
+      font-size: 0.92rem;
       cursor: pointer;
     }
-    button:hover { background: #1d4ed8; }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
     .btn-del {
       background: #dc2626;
-      padding: 6px 12px;
+      padding: 7px 12px;
       font-size: 0.85rem;
-      margin-top: 10px;
     }
-    .btn-del:hover { background: #b91c1c; }
-    .meta { font-size: 0.85rem; color: #475569; margin-bottom: 8px; }
-    .msg { font-size: 0.9rem; margin-top: 10px; font-weight: 600; }
+
+    .btn-del:hover {
+      background: #b91c1c;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .meta {
+      font-size: 0.86rem;
+      color: #475569;
+    }
+
+    .question-text {
+      font-size: 0.98rem;
+      white-space: pre-wrap;
+      margin-bottom: 10px;
+    }
+
+    .solution-box {
+      background: #f8fafc;
+      border-left: 3px solid #2563eb;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      white-space: pre-wrap;
+      margin-bottom: 12px;
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: #475569;
+      padding: 24px 12px;
+    }
   </style>
 </head>
 <body>
   <header>
     <h1>Soru Vitrini</h1>
-    <div class="status" id="durum">Bağlanıyor...</div>
+    <div class="header-right">
+      <div class="status" id="durum">Bağlanıyor...</div>
+    </div>
   </header>
 
   <div class="container">
+    <div class="box">
+      <h2>Ders Filtresi</h2>
+      <div class="lessons-bar" id="dersFiltreleri"></div>
+
+      <div class="form-grid">
+        <div>
+          <label for="aramaMetni">Sorularda veya Konularda Ara</label>
+          <input id="aramaMetni" type="text" placeholder="Örn: türev, limit, üçgen..." />
+        </div>
+        <div style="display: flex; align-items: flex-end;">
+          <button class="btn-secondary" id="yenileBtn" type="button">Listeyi Yenile</button>
+        </div>
+      </div>
+    </div>
+
     <div class="box">
       <h2>Yeni Soru Ekle</h2>
       <div class="form-grid">
@@ -78,29 +271,35 @@
           <select id="ders">
             <option value="TYT Matematik">TYT Matematik</option>
             <option value="TYT Geometri">TYT Geometri</option>
+            <option value="TYT Türkçe">TYT Türkçe</option>
             <option value="TYT Fizik">TYT Fizik</option>
             <option value="TYT Kimya">TYT Kimya</option>
             <option value="TYT Biyoloji">TYT Biyoloji</option>
             <option value="AYT Matematik">AYT Matematik</option>
+            <option value="AYT Fizik">AYT Fizik</option>
           </select>
         </div>
         <div>
           <label for="konu">Konu</label>
-          <input id="konu" type="text" placeholder="Örn: Katı Cisimler" />
+          <input id="konu" type="text" placeholder="Örn: Katı Cisimler / Fonksiyonlar" />
         </div>
       </div>
 
-      <div style="margin-bottom: 12px;">
+      <div class="field">
         <label for="soruMetni">Soru Metni</label>
-        <textarea id="soruMetni" placeholder="Soruyu yaz..."></textarea>
+        <textarea id="soruMetni" placeholder="Soruyu buraya yaz..."></textarea>
       </div>
 
-      <div style="margin-bottom: 12px;">
-        <label for="cozumMetni">Çözüm / Adımlar</label>
-        <textarea id="cozumMetni" placeholder="Çözüm adımlarını yaz..."></textarea>
+      <div class="field">
+        <label for="cozumMetni">Çözüm / Notlar</label>
+        <textarea id="cozumMetni" placeholder="Çözüm adımlarını veya kısa notu buraya yaz..."></textarea>
       </div>
 
-      <button id="kaydetBtn" type="button">Soruyu Kaydet</button>
+      <div class="btn-row">
+        <button id="kaydetBtn" type="button">Soruyu Kaydet</button>
+        <button class="btn-secondary" id="temizleBtn" type="button">Formu Temizle</button>
+      </div>
+
       <div class="msg" id="mesaj"></div>
     </div>
 
@@ -121,6 +320,7 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    // Kendi Firebase proje bilgilerini buraya gir
     const firebaseConfig = {
       apiKey: "FIREBASE_API_KEY",
       authDomain: "FIREBASE_AUTH_DOMAIN",
@@ -134,43 +334,122 @@
     const db = getFirestore(app);
     const sorularRef = collection(db, "sorular");
 
+    const DERSLER = [
+      "Tümü",
+      "TYT Matematik",
+      "TYT Geometri",
+      "TYT Türkçe",
+      "TYT Fizik",
+      "TYT Kimya",
+      "TYT Biyoloji",
+      "AYT Matematik",
+      "AYT Fizik"
+    ];
+
+    let seciliDers = "Tümü";
+    let tumSorular = [];
+
     const durumEl = document.getElementById("durum");
     const mesajEl = document.getElementById("mesaj");
     const listeEl = document.getElementById("liste");
+    const filtreBarEl = document.getElementById("dersFiltreleri");
+    const aramaInput = document.getElementById("aramaMetni");
     const kaydetBtn = document.getElementById("kaydetBtn");
+    const temizleBtn = document.getElementById("temizleBtn");
+    const yenileBtn = document.getElementById("yenileBtn");
+
+    function dersButonlariniCiz() {
+      filtreBarEl.innerHTML = "";
+      DERSLER.forEach((dersAdi) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lesson-chip" + (seciliDers === dersAdi ? " active" : "");
+        btn.textContent = dersAdi;
+        btn.addEventListener("click", () => {
+          seciliDers = dersAdi;
+          dersButonlariniCiz();
+          listeyiCiz();
+        });
+        filtreBarEl.appendChild(btn);
+      });
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function listeyiCiz() {
+      const aranan = aramaInput.value.trim().toLowerCase();
+
+      const filtrelenmis = tumSorular.filter((item) => {
+        const dersUygun = seciliDers === "Tümü" || item.ders === seciliDers;
+        const metinUygun =
+          !aranan ||
+          (item.soru || "").toLowerCase().includes(aranan) ||
+          (item.konu || "").toLowerCase().includes(aranan) ||
+          (item.cozum || "").toLowerCase().includes(aranan);
+        return dersUygun && metinUygun;
+      });
+
+      listeEl.innerHTML = "";
+
+      if (filtrelenmis.length === 0) {
+        listeEl.innerHTML = `
+          <div class="card empty-state">
+            Bu filtreye uygun kayıtlı soru bulunamadı.
+          </div>
+        `;
+        return;
+      }
+
+      filtrelenmis.forEach((item) => {
+        const kart = document.createElement("div");
+        kart.className = "card";
+        kart.innerHTML = `
+          <div class="card-top">
+            <div>
+              <span class="badge">${escapeHtml(item.ders || "Genel")}</span>
+              <span class="meta"> • Konu: <strong>${escapeHtml(item.konu || "Belirtilmemiş")}</strong></span>
+            </div>
+            <button class="btn-del" type="button">Sil</button>
+          </div>
+          <div class="question-text">${escapeHtml(item.soru || "")}</div>
+          ${
+            item.cozum
+              ? `<div class="solution-box"><strong>Çözüm / Not:</strong>\n${escapeHtml(item.cozum)}</div>`
+              : ""
+          }
+        `;
+
+        kart.querySelector(".btn-del").addEventListener("click", async () => {
+          try {
+            await deleteDoc(doc(db, "sorular", item.id));
+            await sorulariGetir();
+          } catch (err) {
+            mesajEl.style.color = "#dc2626";
+            mesajEl.textContent = "Silme hatası: " + err.message;
+          }
+        });
+
+        listeEl.appendChild(kart);
+      });
+    }
 
     async function sorulariGetir() {
-      listeEl.innerHTML = "";
       try {
         const q = query(sorularRef, orderBy("olusturulmaSirasi", "desc"));
         const snap = await getDocs(q);
-        durumEl.textContent = `Firestore bağlı • ${snap.size} soru`;
-
-        if (snap.empty) {
-          listeEl.innerHTML = `<div class="card">Henüz kayıtlı soru yok.</div>`;
-          return;
-        }
-
-        snap.forEach((item) => {
-          const d = item.data();
-          const kart = document.createElement("div");
-          kart.className = "card";
-          kart.innerHTML = `
-            <div class="meta"><strong>${d.ders || ""}</strong> • Konu: ${d.konu || "-"}</div>
-            <div><strong>Soru:</strong> ${d.soru || ""}</div>
-            ${d.cozum ? `<div style="margin-top:8px;"><strong>Çözüm:</strong> ${d.cozum}</div>` : ""}
-            <button class="btn-del" type="button">Sil</button>
-          `;
-          kart.querySelector(".btn-del").addEventListener("click", async () => {
-            await deleteDoc(doc(db, "sorular", item.id));
-            await sorulariGetir();
-          });
-          listeEl.appendChild(kart);
-        });
+        tumSorular = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        durumEl.textContent = `Firestore bağlı • ${tumSorular.length} soru`;
+        listeyiCiz();
       } catch (err) {
         durumEl.textContent = "Bağlantı hatası";
         mesajEl.style.color = "#dc2626";
-        mesajEl.textContent = "Okuma hatası: " + err.message;
+        mesajEl.textContent = "Veri okuma hatası: " + err.message;
       }
     }
 
@@ -182,13 +461,13 @@
 
       if (!soru) {
         mesajEl.style.color = "#dc2626";
-        mesajEl.textContent = "Lütfen önce soru metni yaz.";
+        mesajEl.textContent = "Lütfen önce soru metnini gir.";
         return;
       }
 
       kaydetBtn.disabled = true;
       mesajEl.style.color = "#2563eb";
-      mesajEl.textContent = "Kaydediliyor...";
+      mesajEl.textContent = "Firestore'a kaydediliyor...";
 
       try {
         await addDoc(sorularRef, {
@@ -203,8 +482,9 @@
         document.getElementById("konu").value = "";
         document.getElementById("soruMetni").value = "";
         document.getElementById("cozumMetni").value = "";
+
         mesajEl.style.color = "#15803d";
-        mesajEl.textContent = "Soru Firestore'a kaydedildi.";
+        mesajEl.textContent = "Soru veritabanına kaydedildi.";
         await sorulariGetir();
       } catch (err) {
         mesajEl.style.color = "#dc2626";
@@ -214,6 +494,17 @@
       }
     });
 
+    temizleBtn.addEventListener("click", () => {
+      document.getElementById("konu").value = "";
+      document.getElementById("soruMetni").value = "";
+      document.getElementById("cozumMetni").value = "";
+      mesajEl.textContent = "";
+    });
+
+    yenileBtn.addEventListener("click", sorulariGetir);
+    aramaInput.addEventListener("input", listeyiCiz);
+
+    dersButonlariniCiz();
     sorulariGetir();
   </script>
 </body>
